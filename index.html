@@ -12,6 +12,11 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c0f">
 <title>Toyota Quick Quote</title>
 <script>
+/* Theme: saved choice wins, else phone system setting */
+try{ var _th = JSON.parse(localStorage.getItem("toyotaQuickQuote.theme.v1") || "null");
+  if(_th === "dark" || _th === "light") document.documentElement.dataset.theme = _th; }catch(e){}
+</script>
+<script>
 /* Android install (PWA): on the hosted site manifest.json + sw.js sit beside
    index.html (repo root) so the service worker controls the page. Copies also
    ship in assets/; if the root files are missing (direct preview), fall back
@@ -46,8 +51,12 @@
   --field:#ffffff; --chip:#f2f3f6; --good:#0a7d3b; --wa:#1faa55;
   --shadow:0 6px 22px rgba(15,18,25,.08);
 }
+:root[data-theme="dark"]{ --ink:#f2f3f6; --mut:#a7aeb9; --bg:#0b0c0f; --card:#181a1f;
+  --line:rgba(255,255,255,.14); --field:#101216; --chip:#20232a;
+  --shadow:0 6px 22px rgba(0,0,0,.4); color-scheme:dark; }
+:root[data-theme="light"]{ color-scheme:light; }
 @media (prefers-color-scheme: dark){
-  :root{ --ink:#f2f3f6; --mut:#a7aeb9; --bg:#0b0c0f; --card:#181a1f;
+  :root:not([data-theme="light"]){ --ink:#f2f3f6; --mut:#a7aeb9; --bg:#0b0c0f; --card:#181a1f;
     --line:rgba(255,255,255,.14); --field:#101216; --chip:#20232a;
     --shadow:0 6px 22px rgba(0,0,0,.4); }
 }
@@ -118,7 +127,8 @@ label{font-size:14px;font-weight:700;color:var(--mut);display:block;margin:0 0 7
 .sortseg button{appearance:none;border:0;background:transparent;color:var(--mut);font-weight:800;
   font-size:14px;border-radius:9px;padding:8px 12px;min-height:40px;cursor:pointer;font-family:inherit;line-height:1.25}
 .sortseg button.on{background:var(--ink);color:var(--bg)}
-@media (prefers-color-scheme: dark){ .sortseg button.on{background:#f2f3f6;color:#111} }
+:root[data-theme="dark"] .sortseg button.on{background:#f2f3f6;color:#111}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sortseg button.on{background:#f2f3f6;color:#111} }
 .varcount{font-size:13.5px;font-weight:700;color:var(--mut)}
 .clearvar{appearance:none;border:0;background:none;color:var(--red);font-size:13.5px;font-weight:800;
   cursor:pointer;font-family:inherit;padding:8px 4px;min-height:40px}
@@ -140,7 +150,8 @@ label{font-size:14px;font-weight:700;color:var(--mut);display:block;margin:0 0 7
 .seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--mut);font-weight:800;
   font-size:15px;border-radius:10px;padding:12px 6px;min-height:50px;cursor:pointer;font-family:inherit;line-height:1.3}
 .seg button.on{background:var(--ink);color:var(--bg)}
-@media (prefers-color-scheme: dark){ .seg button.on{background:#f2f3f6;color:#111} }
+:root[data-theme="dark"] .seg button.on{background:#f2f3f6;color:#111}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .seg button.on{background:#f2f3f6;color:#111} }
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .rows{margin-top:14px;display:grid;gap:11px}
 .row{display:grid;grid-template-columns:1fr 160px;gap:12px;align-items:center;
@@ -166,7 +177,8 @@ label{font-size:14px;font-weight:700;color:var(--mut);display:block;margin:0 0 7
 .bigactions .btn{margin-top:0;min-height:64px;font-size:17px}
 .btn.red{background:linear-gradient(145deg,var(--red),var(--red-d));color:#fff;box-shadow:0 6px 16px rgba(235,10,30,.32)}
 .btn.dark{background:var(--ink);color:var(--bg)}
-@media (prefers-color-scheme: dark){ .btn.dark{background:#f2f3f6;color:#111} }
+:root[data-theme="dark"] .btn.dark{background:#f2f3f6;color:#111}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn.dark{background:#f2f3f6;color:#111} }
 .btn.ghost{background:var(--chip);color:var(--ink);border:1.5px solid var(--line)}
 .btn.wa{background:var(--wa);color:#fff}
 .btn:disabled{opacity:.45}
@@ -389,6 +401,7 @@ details.fold .foldbody>*:first-child{margin-top:12px}
       <small>Munjani Toyota price list · Oct–Dec 2026</small></div>
     <div class="headbtns">
       <button class="install" id="installBtn" type="button" hidden>📲 Install App</button>
+      <button class="admin" id="themeBtn" type="button" aria-pressed="false">Dark</button>
       <a class="admin" href="admin.html">Admin</a>
     </div>
   </header>
@@ -607,7 +620,13 @@ var emiOn = false, runOn = false;
 var fmtChoice = "pdf";   /* "pdf" | "jpg" — remembered on this phone */
 var varFuel = "all", varTrans = "all", varSort = "price";  /* variant filters; price low-high is the default sort */
 var recentVariants = [];  /* "m:v" keys, most recent first, remembered on this phone */
-var deviceIdMem = "d-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+var deviceIdMem = (function(){
+  try{ var saved = localStorage.getItem("toyotaQuickQuote.device.v1");
+    if(saved) return saved;
+    var id = "d-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+    localStorage.setItem("toyotaQuickQuote.device.v1", id); return id;
+  }catch(e){ return "d-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10); }
+})();
 var ipLocation = null;
 
 /* ---------- persistence (this phone only) ----------
@@ -887,8 +906,17 @@ function fetchAdminPrices(){
     /* refresh prices on screen, unless the user is typing a price right now */
     var ae = document.activeElement;
     var typing = ae && ae.closest &&
-      ae.closest("[data-row], #offer, #discount");
-    if(typing) renderVariants();
+      ae.closest("[data-row], #offer, #discount, #colour");
+    if(typing){
+      renderVariants();
+      var tries = 0;
+      var wait = setInterval(function(){
+        var a2 = document.activeElement;
+        var still = a2 && a2.closest &&
+          a2.closest("[data-row], #offer, #discount, #colour");
+        if(!still || ++tries > 20){ clearInterval(wait); if(!still) renderRows(); }
+      }, 1500);
+    }
     else renderRows();
   })
   .catch(function(){ if(timer) clearTimeout(timer); /* fail silently */ });
@@ -927,7 +955,7 @@ function rowsOf(st){
 function totals(st){
   var total = 0;
   rowsOf(st).forEach(function(r){ if(r.on) total += num(r.val); });
-  return { total:total, final: total - num(st.offer) - num(st.discount) };
+  return { total:total, final: Math.max(total - num(st.offer) - num(st.discount), 0) };
 }
 
 /* ---------- render: models / variants ---------- */
@@ -960,7 +988,7 @@ function variantOnRoad(m,v){
   if(st) return totals(st).total;
   var x = variant(m,v);
   return x.ex + (regType==="ind"?x.ri:x.rc) + (insType==="33"?x.i33:x.i13) +
-    x.acc + x.cer + x.warr + x.tcs;
+    x.acc + x.cer + x.warr + (x.ex > 1000000 ? x.tcs : 0);
 }
 function cheapestVariant(m){
   var best = 0, bestPrice = Infinity;
@@ -1038,7 +1066,13 @@ function renderVariants(){
     if(!tokens.length) return true;
     var hay = (model.name+" "+it.name+" "+it.x.f+" "+it.x.s+" "+it.gear.lab+" "+
       (it.gear.cat==="manual"?"manual":"automatic")).toLowerCase();
-    return tokens.every(function(t){ return hay.indexOf(t) >= 0; });
+    var words = hay.split(/[^a-z0-9+]+/).filter(Boolean);
+    /* word-start match, so "at" does not match "Platinum" and
+       "legender at" shows only automatic Legenders */
+    return tokens.every(function(t){
+      return words.some(function(w){ return w.indexOf(t) === 0; }) ||
+        (t.length >= 3 && hay.indexOf(t) >= 0);
+    });
   });
   shownItems.sort(function(a,b){
     if(varSort === "name"){
@@ -1109,7 +1143,9 @@ function snapshot(m,v,st){
   return { model:DATA[m].name, variant:(variant(m,v).grp?variant(m,v).grp+" ":"")+variant(m,v).g,
     label:label(m,v), fuel:variant(m,v).f, colour:st.colour||"",
     reg:regType==="ind"?"Individual":"Company",
-    rows:rowsOf(st).map(function(r){ return {k:r.k, lab:r.lab, val:r.on?num(r.val):0, on:r.on}; }),
+    rows:rowsOf(st).map(function(r){
+      var on = r.on && (["acc","cer","warr","tcs"].indexOf(r.k) < 0 || num(r.val) > 0);
+      return {k:r.k, lab:r.lab, val:on?num(r.val):0, on:on}; }),
     ex:num(st.ex), total:t.total, offer:num(st.offer), discount:num(st.discount), final:t.final };
 }
 function compareTable(items, removable){
@@ -1163,7 +1199,8 @@ function renderCmpOptions(){
 function cmpItems(){
   if(!cmpKey) return null;
   var p = cmpKey.split(":"), m = +p[0], v = +p[1];
-  var st2 = defaults(m,v);
+  var st2 = defaults(m,v), st1 = cur();
+  st2.accOn = st1.accOn; st2.cerOn = st1.cerOn; st2.warrOn = st1.warrOn;
   st2.offer = num($("cmpOffer").value); st2.discount = num($("cmpDisc").value);
   return [snapshot(curM,curV,cur()), snapshot(m,v,st2)];
 }
@@ -1190,6 +1227,7 @@ function renderEmi(){
   if(!emiOn) return;
   var final = totals(cur()).final;
   var res = emiCalc(final), meta = res[3];
+  if(final > 0) $("downRange").value = Math.min(90, Math.round(meta.down/final*100));
   $("downLab").textContent = fmt(meta.down) + " (" + (final>0?Math.round(meta.down/final*100):0) + "%)";
   $("loanLab").textContent = "Loan amount: " + fmt(meta.loan) + " · Final price " + fmt(final) + " par";
   $("emi3").innerHTML = res.slice(0,3).map(function(e){
@@ -1278,6 +1316,8 @@ function compareText(items){
     if(it.discount>0) L.push("  Discount: −" + fmt(it.discount));
     L.push("  *Final on-road price: " + fmt(it.final) + "*", "");
   });
+  var extra = emiTextLines().concat(runTextLines());
+  if(extra.length) L.push(extra.join("\n"), "");
   var you = youLines();
   if(you.length) L.push(you.join("\n"), "");
   L.push("Prices subject to change. Price ruling at the time of delivery will be applicable.");
@@ -1452,10 +1492,13 @@ function quoteTableLines(items){
   function optRow(label,k){
     return anyOn(k) ? [row(label, items.map(function(it){ return optPriceOf(it,k); }), PRICE)] : [];
   }
-  function insLabel(it){
-    var r = it.rows.filter(function(x){ return x.k === "ins"; })[0];
-    var t = r && r.lab.indexOf("1+3") >= 0 ? "1+3" : "3+3";
-    return "INSURANCE (" + t + " LUXURY)";
+  function insLabel(){
+    var types = items.map(function(it){
+      var r = it.rows.filter(function(x){ return x.k === "ins"; })[0];
+      return r && r.lab.indexOf("1+3") >= 0 ? "1+3" : "3+3";
+    });
+    var same = types.every(function(t){ return t === types[0]; });
+    return same ? "INSURANCE (" + types[0] + " LUXURY)" : "INSURANCE (LUXURY)";
   }
   var L = [
     row("MODEL", items.map(function(it){ return it.model; }), HEAD, true),
@@ -1464,7 +1507,7 @@ function quoteTableLines(items){
     row("COLOUR", items.map(function(it){ return it.colour || "-"; }), HEAD, true),
     row("REGISTRATION", items.map(function(it){ return it.reg; }), HEAD, true),
     row("EXSHOWROOM", items.map(function(it){ return priceOf(it,"ex"); }), PRICE),
-    row(insLabel(items[0]), items.map(function(it){ return priceOf(it,"ins"); }), PRICE),
+    row(insLabel(), items.map(function(it){ return priceOf(it,"ins"); }), PRICE),
     row("RTO", items.map(function(it){ return priceOf(it,"reg"); }), PRICE)
   ].concat(
     optRow("BASIC ACCESSORIES(OPT)", "acc"),
@@ -1491,6 +1534,9 @@ function quotePdfLines(q){
     L.push({t:"Price compare (" + q.items.length + " variants)", size:13, bold:true, gap:8, need:110});
     L.push({t:"", size:2, gap:4});
     L = L.concat(quoteTableLines(q.items));
+    (q.extraLines || []).forEach(function(s,i){
+      L.push({t:s.replace(/^\s+/,"    "), size:10.5, bold:i===0, gap:i===0?12:0});
+    });
   } else {
     L = L.concat(quoteTableLines(q.items));
     (q.extraLines || emiTextLines().concat(runTextLines())).forEach(function(s,i){
@@ -1698,8 +1744,11 @@ function logQuote(q){
     }).catch(function(){ if(lastLogKey===q.tx) lastLogKey = ""; });
   }catch(e){}
 }
+var ipTriedAt = 0;
 function ensureIpLocation(){
   if(ipLocation || typeof fetch !== "function") return;
+  if(Date.now() - ipTriedAt < 300000) return;   /* retry at most every 5 min */
+  ipTriedAt = Date.now();
   fetch("https://ipapi.co/json/").then(function(r){ return r.ok ? r.json() : null; })
   .then(function(j){
     if(j && !j.error && j.city)
@@ -1780,6 +1829,7 @@ async function downloadQuote(){
   var res = await shareQuoteFile(file);
   if(res === "unsupported"){ downloadFile(file); setMsg("st", fmtWord() + " download ho gaya.",true); }
   else if(res === "shared") setMsg("st", fmtWord() + " share ho gaya.",true);
+  else setMsg("st", "", true);
 }
 function openQuoteFile(){
   var q = currentQuote(); logQuote(q);
@@ -1791,6 +1841,8 @@ async function shareQuote(){
   var file = makeQuoteFile(q);
   var res = await shareQuoteFile(file);
   if(res === "unsupported"){ downloadFile(file); setMsg("st","Share nahi hua, " + fmtWord() + " download ho gaya.",true); }
+  else if(res === "shared") setMsg("st", fmtWord() + " share ho gaya.",true);
+  else setMsg("st", "", true);
 }
 async function shareCompare(){
   var items = cmpItems(); if(!items) return;
@@ -1800,13 +1852,15 @@ async function shareCompare(){
   var res = await shareQuoteFile(file);
   if(res === "unsupported"){ downloadFile(file); setMsg("st","Compare " + fmtWord() + " download ho gaya.",true); }
   else if(res === "shared") setMsg("st","Compare " + fmtWord() + " share ho gaya.",true);
+  else setMsg("st", "", true);
 }
 function sendWaText(){
   var n = waNumber();
   if(!n){ setMsg("waMsg","Sahi 10-digit customer number daalo.",false); $("wn").focus(); return; }
   var q = currentQuote(); logQuote(q);
-  window.open("https://wa.me/91" + n + "?text=" + encodeURIComponent(q.tx), "_blank");
-  setMsg("waMsg","WhatsApp chat khul gayi — wahan Send dabao.",true);
+  var w = window.open("https://wa.me/91" + n + "?text=" + encodeURIComponent(q.tx), "_blank");
+  if(w) setMsg("waMsg","WhatsApp chat khul gayi — wahan Send dabao.",true);
+  else setMsg("waMsg","Popup band hai — browser mein popup allow karke phir dabao.",false);
 }
 
 /* ---------- events ---------- */
@@ -1856,20 +1910,23 @@ $("recentChips").addEventListener("click", function(e){
 });
 $("regSeg").addEventListener("click", function(e){
   var b = e.target.closest("[data-v]"); if(!b || b.dataset.v === regType) return;
-  regType = b.dataset.v;
+  var oldReg = regType; regType = b.dataset.v;
   Object.keys(edits).forEach(function(k){
-    var p = k.split(":");
-    edits[k].reg = regType === "ind" ? variant(+p[0],+p[1]).ri : variant(+p[0],+p[1]).rc;
+    var p = k.split(":"), x = variant(+p[0],+p[1]);
+    /* only follow the switch if the price was not edited by hand */
+    if(edits[k].reg === (oldReg === "ind" ? x.ri : x.rc))
+      edits[k].reg = regType === "ind" ? x.ri : x.rc;
   });
   saveEdits();
   renderRows();
 });
 $("insSeg").addEventListener("click", function(e){
   var b = e.target.closest("[data-v]"); if(!b || b.dataset.v === insType) return;
-  insType = b.dataset.v;
+  var oldIns = insType; insType = b.dataset.v;
   Object.keys(edits).forEach(function(k){
-    var p = k.split(":");
-    edits[k].ins = insType === "33" ? variant(+p[0],+p[1]).i33 : variant(+p[0],+p[1]).i13;
+    var p = k.split(":"), x = variant(+p[0],+p[1]);
+    if(edits[k].ins === (oldIns === "33" ? x.i33 : x.i13))
+      edits[k].ins = insType === "33" ? x.i33 : x.i13;
   });
   saveEdits();
   renderRows();
@@ -1897,7 +1954,7 @@ $("rows").addEventListener("click", function(e){
 });
 $("offer").addEventListener("input", function(){ cur().offer = num(this.value); saveEdits(); calc(); });
 $("discount").addEventListener("input", function(){ cur().discount = num(this.value); saveEdits(); calc(); });
-$("colour").addEventListener("input", function(){ cur().colour = this.value; saveEdits(); });
+$("colour").addEventListener("input", function(){ cur().colour = this.value; saveEdits(); renderCompare(); });
 $("resetPrices").addEventListener("click", function(){
   delete edits[key(curM,curV)]; saveEdits(); renderRows();
   setMsg("priceMsg", adminPriceCount() ?
@@ -1979,6 +2036,26 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-fmtseg]"),
       applyFormat();
     });
   });
+function isDark(){
+  var t = document.documentElement.dataset.theme;
+  if(t === "dark") return true;
+  if(t === "light") return false;
+  return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function applyThemeLabel(){
+  var d = isDark(), btn = $("themeBtn");
+  btn.textContent = d ? "Light" : "Dark";
+  btn.setAttribute("aria-pressed", d ? "true" : "false");
+}
+$("themeBtn").addEventListener("click", function(){
+  var next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  lsSet("toyotaQuickQuote.theme.v1", next);
+  applyThemeLabel();
+});
+if(window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)")
+  .addEventListener && window.matchMedia("(prefers-color-scheme: dark)")
+  .addEventListener("change", applyThemeLabel);
 $("waPdf").addEventListener("click", sendWaFile);
 $("stepWa").addEventListener("click", sendWaFile);
 $("stepDl").addEventListener("click", downloadQuote);
@@ -1996,7 +2073,7 @@ $("shareQuote").addEventListener("click", shareQuote);
 loadEdits(); loadYou(); loadRunning(); loadRecent();
 loadCachedAdminPrices();
 if(lsGet(LS_FORMAT) === "jpg") fmtChoice = "jpg";
-renderModels(); renderVariants(); renderCmpOptions(); renderRows(); renderList(); applyFormat();
+renderModels(); renderVariants(); renderCmpOptions(); renderRows(); renderList(); applyFormat(); applyThemeLabel();
 fetchAdminPrices();
 ensureIpLocation(); presenceBeat();
 setInterval(presenceBeat, 30000);
