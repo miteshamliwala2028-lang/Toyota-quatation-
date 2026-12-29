@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Toyota Quote">
+<title>Toyota Quick Quote</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Toyota Quote"><link rel="apple-touch-icon" href="data:image/png;base64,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V1dlZWUmkxGTR9f1uXPnxmKxbDa7f/9+13WjKJq8eTefPXt2RUUFAPT09IyOjoqep5SKbm9oaGhubu7q6hobG1uwYEF5ebmw4qc9IOWcc87FCQjqn3/++Z///OcIoTAM0+l0MpmsqqrK5/OZTIZSatu2uAnkFVdccd1113med//992/btm1wcNA0zTAMLctSFOXKK6+86qqrurq67rrrrtHRUcuyBGTFYnHu3Lk333zzokWLdu3a9d3vfve1115rbGwkhOTzeeGAvvKVryxcuPDBTZuefPJJQoiY5bFYjFK6du3a66+/vr+/f9OmTZ2dnYcOHWpublYUpbu7u7y8/GMf+9hNN9103333dXd3r1+//uqrrwaAgYGBb37zm+Pj45s2baqtrRW3vw3DUFEUXdcZYwDwm9/85mc/+9nGjRtXr17NGHvttdfu+fa3zzrzzOuuu+53v/vdM888841vfOPiiy8uFotPPfXU3XfffdFFF1177bUbN24sFApf/epXk8lkEARbt27dsGHDmjVrli9f/tvf/nbz5s2apg0NDem6bts2IWTdunW33XbbK6+8ct999w0NDamqyjlPpVJDQ0MrVqz4/Oc/X15e/pOf/OTxxx9njBUKBV3XE4lEPB7/9Kc/3dTU9PTTTz/99NOf+tSnLrvssnftVt7Bx0o3Gi+5SQHvG2+8MWfOnDlz5miaFobh/v379+3bt3jx4hUrVniet3fv3i1btpimefnll1NKH3744cOHD19wwQV1dXXFYrGvr2/btm3V1dXXXnstxrizsxMhdNlll4lh3rJly7PPPrt48eLFixfv2LHjhRdeIIQoilJdXd3c3Lxr166dO3fmcrkoirZu3bpz5861a9e2trYGQTA2Nvb73/8eY3zNNdf09fU98MADqVRq1apVjY2NxWKxpqbGNM2mpibG2IEDBwYHBy3LUlUVAGKx2JEjR3p7e03TFGQIG4kQchxH+Ptjx47t3r1bOFkRch09cqS6qioejy9evPjXv/71xo0blyxZEobhPffcMzw8vGTJEtM0x8bGjh496rqu6Lpisbhr1662tjZB5NDQ0PLly8866yzbtsfGxh5++OEtW7bccsstURT19vZWVlauXr1a0zSE0GOPPfbMM89cf/31GOOXXnppfHz80ksvra+vV1V1y5YtO3fuzOfzGOPe3t4DBw54nie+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">
+<style>
+:root{
+  --red:#eb0a1e; --red-d:#b8071a; --ink:#14161a; --mut:#5c6470;
+  --bg:#eef0f3; --card:rgba(255,255,255,.86); --line:rgba(20,22,26,.12);
+  --field:#ffffff; --chip:#f2f3f6; --good:#0a7d3b; --wa:#1faa55;
+  --shadow:0 10px 30px rgba(15,18,25,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#f2f3f6; --mut:#a7aeb9; --bg:#0b0c0f; --card:rgba(24,26,31,.88);
+    --line:rgba(255,255,255,.13); --field:#17191f; --chip:#1e2128;
+    --shadow:0 10px 30px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:
+  radial-gradient(900px 420px at 110% -60px, rgba(235,10,30,.20), transparent 60%),
+  radial-gradient(700px 380px at -10% 240px, rgba(235,10,30,.10), transparent 60%),
+  var(--bg);
+  color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 8px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 12px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.2px}
+.brand .t{color:var(--red)}
+.brand small{display:block;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.4px;margin-top:2px}
+.admin{flex:none;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;
+  border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;min-height:36px;
+  display:inline-flex;align-items:center;backdrop-filter:blur(10px)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;
+  box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.sec h2{margin:0 0 12px;font-size:16px;font-weight:800;letter-spacing:.2px}
+.sec h2 .sub{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:3px}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.models button{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);
+  border-radius:13px;padding:12px 6px;font-size:13.5px;font-weight:700;min-height:48px;cursor:pointer;line-height:1.25}
+.models button.on{background:linear-gradient(145deg,var(--red),var(--red-d));color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px rgba(235,10,30,.35)}
+input,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--field);
+  color:var(--ink);padding:9px 11px;font-size:16px;font-family:inherit}
+input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+label{font-size:12.5px;font-weight:700;color:var(--mut);display:block;margin:0 0 5px}
+.vlist{margin-top:11px;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:13px}
+.vgroup{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--red);
+  padding:9px 12px 4px}
+.vbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;
+  appearance:none;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);
+  padding:11px 12px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:46px;font-family:inherit}
+.vbtn:first-of-type{border-top:0}
+.vbtn .p{flex:none;font-size:13px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.vbtn.on{background:rgba(235,10,30,.10);box-shadow:inset 3px 0 0 var(--red)}
+.vbtn.on .p{color:var(--red)}
+.seg{display:flex;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--mut);font-weight:700;
+  font-size:13.5px;border-radius:9px;padding:9px 4px;min-height:40px;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--ink);color:var(--bg)}
+@media (prefers-color-scheme: dark){ .seg button.on{background:#f2f3f6;color:#111} }
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rows{margin-top:13px;display:grid;gap:9px}
+.row{display:grid;grid-template-columns:1fr 148px;gap:10px;align-items:center;
+  background:var(--chip);border:1px solid var(--line);border-radius:13px;padding:9px 11px}
+.row .lab{font-size:14px;font-weight:700;line-height:1.3}
+.row .lab small{display:block;font-size:11.5px;font-weight:600;color:var(--mut);margin-top:2px}
+.row.off{opacity:.55}
+.yn{display:inline-flex;margin-top:6px;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:2px}
+.yn button{appearance:none;border:0;background:transparent;color:var(--mut);font-size:12px;font-weight:800;
+  border-radius:999px;padding:5px 12px;min-height:28px;cursor:pointer;font-family:inherit}
+.yn button.on{background:var(--red);color:#fff}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 2px 0;
+  font-size:15px;font-weight:700}
+.tot .amt{font-variant-numeric:tabular-nums}
+.final{margin-top:12px;border-radius:15px;padding:15px;color:#fff;
+  background:linear-gradient(140deg,#23262e,#0c0d10 65%);border:1px solid rgba(255,255,255,.14)}
+.final .fl{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#ffb3ba}
+.final .fa{font-size:31px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+.final .fs{font-size:12.5px;color:#c9ced8;margin-top:3px}
+.btn{display:block;width:100%;appearance:none;border:0;border-radius:13px;padding:14px 12px;min-height:50px;
+  font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none;margin-top:10px}
+.btn.red{background:linear-gradient(145deg,var(--red),var(--red-d));color:#fff;box-shadow:0 6px 16px rgba(235,10,30,.32)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+@media (prefers-color-scheme: dark){ .btn.dark{background:#f2f3f6;color:#111} }
+.btn.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn:disabled{opacity:.45}
+.note{font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:9px}
+.msg{font-size:13px;font-weight:700;margin-top:9px;min-height:18px}
+.msg.ok{color:var(--good)} .msg.err{color:var(--red)}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+table.cmp th,table.cmp td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:right;
+  font-variant-numeric:tabular-nums;vertical-align:top}
+table.cmp th:first-child,table.cmp td:first-child{text-align:left;font-weight:600}
+table.cmp thead th{font-size:12.5px;line-height:1.35}
+table.cmp tr.fin td{font-weight:800;font-size:14.5px;border-bottom:0;color:var(--red)}
+table.cmp td .rm{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:800;color:var(--red);
+  background:none;border:0;cursor:pointer;padding:4px 2px;min-height:28px;font-family:inherit}
+input[type=range]{padding:0;accent-color:var(--red);min-height:40px}
+.emi3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}
+.emi3 .box{background:var(--chip);border:1px solid var(--line);border-radius:13px;padding:11px 8px;text-align:center}
+.emi3 .y{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.emi3 .m{font-size:16.5px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.emi3 .s{font-size:11.5px;color:var(--mut);margin-top:2px}
+.fuel{display:grid;grid-template-columns:1fr 96px 96px;gap:8px;align-items:end;
+  background:var(--chip);border:1px solid var(--line);border-radius:13px;padding:10px 11px;margin-top:9px}
+.fuel .fn{font-size:14px;font-weight:800}
+.fuel .fn small{display:block;font-size:11.5px;font-weight:600;color:var(--mut);margin-top:2px}
+.fuel.off{opacity:.55}
+.fuel input{min-height:40px;font-size:15px}
+.thiscar{color:var(--red);font-weight:800}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+.bottombar .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:9px;align-items:center}
+.bottombar .bf{font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
+.bottombar .ba{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.bottombar button{appearance:none;border:0;border-radius:12px;min-height:50px;font-size:14px;font-weight:800;
+  cursor:pointer;font-family:inherit;padding:8px 6px}
+.bottombar .bwa{background:var(--wa);color:#fff}
+.bottombar .bdl{background:linear-gradient(145deg,var(--red),var(--red-d));color:#fff}
+@media (min-width:900px){
+  .wrap{max-width:1240px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .models{grid-template-columns:repeat(4,1fr)}
+  .bottombar .in{max-width:1240px}
+  .vlist{max-height:420px}
+}
+@media (max-width:430px){
+  .models{grid-template-columns:repeat(3,1fr)}
+  .row{grid-template-columns:1fr 128px}
+  .fuel{grid-template-columns:1fr 84px 84px}
+  .bottombar .ba{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="t">TOYOTA</span> Quick Quote
+      <small>Munjani Toyota price list · Oct–Dec 2026</small></div>
+    <a class="admin" href="admin.html">Admin</a>
+  </header>
+
+  <div class="cols">
+  <div>
+    <section class="sec">
+      <h2>1. Select model</h2>
+      <div class="models" id="models"></div>
+    </section>
+
+    <section class="sec">
+      <h2>2. Select variant<span class="sub" id="varSub"></span></h2>
+      <input id="vsearch" type="search" placeholder="Search variant — e.g. V AMT, Hybrid, Legender" aria-label="Search variant">
+      <div class="vlist" id="vlist"></div>
+    </section>
+
+    <section class="sec">
+      <h2>3. Price breakup<span class="sub" id="curName"></span></h2>
+      <div class="two">
+        <div><label>Registration</label>
+          <div class="seg" id="regSeg">
+            <button type="button" data-v="ind">Individual</button>
+            <button type="button" data-v="comp">Company</button>
+          </div></div>
+        <div><label>Toyota Protect Insurance</label>
+          <div class="seg" id="insSeg">
+            <button type="button" data-v="33">3 + 3 Luxury</button>
+            <button type="button" data-v="13">1 + 3 Luxury</button>
+          </div></div>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="tot"><span>On-road price</span><span class="amt" id="totalAmt"></span></div>
+      <div class="rows">
+        <div class="row"><div class="lab">Consumer offer<small>Minus hoga</small></div>
+          <input type="number" inputmode="numeric" id="offer" min="0" aria-label="Consumer offer"></div>
+        <div class="row"><div class="lab">Discount<small>Minus hoga</small></div>
+          <input type="number" inputmode="numeric" id="discount" min="0" aria-label="Discount"></div>
+        <div class="row"><div class="lab">Colour<small>Optional — PDF mein aayega</small></div>
+          <input type="text" id="colour" placeholder="e.g. Platinum Pearl White" aria-label="Colour" style="text-align:left"></div>
+      </div>
+      <div class="final">
+        <div class="fl">Final on-road price</div>
+        <div class="fa" id="finalAmt"></div>
+        <div class="fs" id="finalSub"></div>
+      </div>
+      <button class="btn red" id="addList" type="button">Add to quote list (max 3 compare)</button>
+      <button class="btn ghost" id="resetPrices" type="button">Reset prices to price list</button>
+      <div class="msg" id="priceMsg" aria-live="polite"></div>
+    </section>
+
+    <section class="sec" id="listSec" style="display:none">
+      <h2>Quote list compare<span class="sub">PDF / WhatsApp mein yehi compare table jayega</span></h2>
+      <div id="listTable"></div>
+      <button class="btn ghost" id="clearList" type="button">Clear list (one variant only)</button>
+    </section>
+  </div>
+
+  <div>
+    <section class="sec">
+      <h2>Compare two variants</h2>
+      <label for="cmpSel">Second variant</label>
+      <select id="cmpSel"></select>
+      <div class="two" style="margin-top:10px">
+        <div><label for="cmpOffer">Second variant offer ₹</label>
+          <input type="number" inputmode="numeric" id="cmpOffer" min="0" value="0"></div>
+        <div><label for="cmpDisc">Second variant discount ₹</label>
+          <input type="number" inputmode="numeric" id="cmpDisc" min="0" value="0"></div>
+      </div>
+      <div id="cmpTable" style="margin-top:12px"></div>
+      <button class="btn dark" id="shareCmp" type="button">Share compare PDF</button>
+    </section>
+
+    <section class="sec">
+      <h2>EMI calculator</h2>
+      <div class="seg" id="emiSeg">
+        <button type="button" data-v="no">No</button>
+        <button type="button" data-v="yes">Yes — EMI dikhao</button>
+      </div>
+      <div id="emiBody" style="display:none">
+        <div style="margin-top:13px">
+          <label for="downRange">Down payment — <span id="downLab"></span></label>
+          <input type="range" id="downRange" min="0" max="90" step="1" value="20">
+        </div>
+        <div class="two">
+          <div><label for="downAmt">Down payment ₹</label>
+            <input type="number" inputmode="numeric" id="downAmt" min="0"></div>
+          <div><label for="rate">Interest rate % / year</label>
+            <input type="number" inputmode="decimal" id="rate" min="0" step="0.1" value="9"></div>
+        </div>
+        <div class="note" id="loanLab"></div>
+        <div class="emi3" id="emi3"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Running cost compare</h2>
+      <div class="seg" id="runSeg">
+        <button type="button" data-v="no">No</button>
+        <button type="button" data-v="yes">Yes — running cost dikhao</button>
+      </div>
+      <div id="runBody" style="display:none">
+        <div style="margin-top:13px;max-width:220px">
+          <label for="kmMonth">Running per month (km)</label>
+          <input type="number" inputmode="numeric" id="kmMonth" min="0" value="1000">
+        </div>
+        <div id="fuels"></div>
+        <div class="note">Price aur mileage apne hisaab se badal sakte ho. Off wala fuel compare aur PDF mein nahi aayega.</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Your details for PDF</h2>
+      <div class="two">
+        <div><label for="youName">Your name</label>
+          <input id="youName" type="text" autocomplete="name" placeholder="Mitesh"></div>
+        <div><label for="youPhone">Your mobile number</label>
+          <input id="youPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="9725874862"></div>
+      </div>
+      <div class="note" id="youPrev" style="display:none"></div>
+      <button class="btn ghost" id="youClear" type="button">Clear</button>
+    </section>
+
+    <section class="sec">
+      <h2>WhatsApp to customer</h2>
+      <label for="wn">Customer WhatsApp number</label>
+      <input id="wn" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number">
+      <button class="btn wa" id="waPdf" type="button">Send PDF on WhatsApp</button>
+      <div class="note">WhatsApp website se PDF direct number par attach nahi karne deta. Send PDF dabane se share screen khulegi — WhatsApp chuno, phir customer ki chat chuno. <span id="waTo"></span></div>
+      <button class="btn ghost" id="waText" type="button">Send text direct to number</button>
+      <div class="note">Text direct se usi number ki WhatsApp chat khulegi, pura quote text ready milega — bas Send dabana hai.</div>
+      <div class="msg" id="waMsg" aria-live="polite"></div>
+      <button class="btn dark" id="shareQuote" type="button">Share quote</button>
+      <button class="btn red" id="dlPdf" type="button">Download PDF</button>
+      <button class="btn ghost" id="openPdf" type="button">Open PDF in new tab</button>
+      <div class="msg" id="st" aria-live="polite"></div>
+    </section>
+  </div>
+  </div>
+</div>
+
+<div class="bottombar"><div class="in">
+  <div><div class="bf">Final on-road</div><div class="ba" id="barFinal"></div></div>
+  <button class="bwa" id="barWa" type="button">WhatsApp PDF</button>
+  <button class="bdl" id="barDl" type="button">Download PDF</button>
+</div></div>
+
+<script>
+"use strict";
+var DATA = [{"name":"Glanza","variants":[{"g":"E MT","s":"ZW","grp":"","f":"Petrol","ex":699000,"ri":42332,"rc":77875,"i33":78497,"acc":21000,"cer":25000,"warr":14382,"tcs":0,"i13":41907},{"g":"S MT","s":"ZV","grp":"","f":"Petrol","ex":771000,"ri":45993,"rc":85197,"i33":83645,"acc":21000,"cer":25000,"warr":14382,"tcs":0,"i13":44096},{"g":"G MT","s":"ZT","grp":"","f":"Petrol","ex":873000,"ri":51180,"rc":95570,"i33":90941,"acc":21000,"cer":25000,"warr":14382,"tcs":0,"i13":47201},{"g":"V MT","s":"ZR","grp":"","f":"Petrol","ex":999000,"ri":57587,"rc":108383,"i33":99950,"acc":21000,"cer":25000,"warr":14382,"tcs":0,"i13":51036},{"g":"V (O) MT","s":"ZP","grp":"","f":"Petrol","ex":1049000,"ri":60129,"rc":113468,"i33":103527,"acc":21000,"cer":25000,"warr":14382,"tcs":10490,"i13":52556},{"g":"S AMT","s":"ZU","grp":"","f":"Petrol","ex":831000,"ri":49044,"rc":91298,"i33":87936,"acc":21000,"cer":25000,"warr":15246,"tcs":0,"i13":45923},{"g":"G AMT","s":"ZS","grp":"","f":"Petrol","ex":933000,"ri":54231,"rc":101671,"i33":95230,"acc":21000,"cer":25000,"warr":15246,"tcs":0,"i13":49027},{"g":"V AMT","s":"ZQ","grp":"","f":"Petrol","ex":1059000,"ri":60637,"rc":114485,"i33":104241,"acc":21000,"cer":25000,"warr":15246,"tcs":10590,"i13":52862},{"g":"V (O) AMT","s":"ZO","grp":"","f":"Petrol","ex":1098000,"ri":62621,"rc":118451,"i33":107030,"acc":21000,"cer":25000,"warr":15246,"tcs":10980,"i13":54048},{"g":"S MT CNG","s":"Z7","grp":"","f":"CNG","ex":876000,"ri":51332,"rc":95875,"i33":93246,"acc":21000,"cer":25000,"warr":14728,"tcs":0,"i13":48447},{"g":"S AMT CNG","s":"Z8","grp":"","f":"CNG","ex":931000,"ri":54129,"rc":101468,"i33":97296,"acc":21000,"cer":25000,"warr":14728,"tcs":0,"i13":50179},{"g":"G MT CNG","s":"Z5","grp":"","f":"CNG","ex":968000,"ri":56010,"rc":105231,"i33":100023,"acc":21000,"cer":25000,"warr":14728,"tcs":0,"i13":51346},{"g":"G AMT CNG","s":"Z6","grp":"","f":"CNG","ex":1023000,"ri":58807,"rc":110824,"i33":104073,"acc":21000,"cer":25000,"warr":14728,"tcs":10230,"i13":53078}]},{"name":"Taisor","variants":[{"g":"E MT","s":"QI","grp":"","f":"Petrol","ex":743000,"ri":45870,"rc":83649,"i33":74596,"acc":21725,"cer":20060,"warr":13410,"tcs":0,"i13":41558},{"g":"E CNG","s":"Q0","grp":"","f":"CNG","ex":845000,"ri":51056,"rc":94022,"i33":80811,"acc":21725,"cer":20060,"warr":13598,"tcs":0,"i13":44287},{"g":"S MT","s":"QH","grp":"","f":"Petrol","ex":833000,"ri":50446,"rc":92802,"i33":80079,"acc":21725,"cer":20060,"warr":13410,"tcs":0,"i13":43967},{"g":"S+ MT","s":"QF","grp":"","f":"Petrol","ex":868000,"ri":52226,"rc":96361,"i33":82213,"acc":21725,"cer":20060,"warr":13410,"tcs":0,"i13":44903},{"g":"S AMT","s":"QG","grp":"","f":"Petrol","ex":894000,"ri":53548,"rc":99005,"i33":83797,"acc":21725,"cer":20060,"warr":14236,"tcs":0,"i13":45598},{"g":"S+ AMT","s":"QE","grp":"","f":"Petrol","ex":929000,"ri":55327,"rc":102565,"i33":85930,"acc":21725,"cer":20060,"warr":14236,"tcs":0,"i13":46534},{"g":"G MT","s":"QD","grp":"Turbo Petrol","f":"Petrol","ex":1045000,"ri":61226,"rc":114361,"i33":86861,"acc":21725,"cer":20060,"warr":16467,"tcs":10450,"i13":44031},{"g":"V MT","s":"QB","grp":"Turbo Petrol","f":"Petrol","ex":1136000,"ri":65853,"rc":123615,"i33":92304,"acc":21725,"cer":20060,"warr":16467,"tcs":11360,"i13":46403},{"g":"G AMT","s":"QC","grp":"Turbo Petrol","f":"Petrol","ex":1186000,"ri":68395,"rc":128700,"i33":95295,"acc":21725,"cer":20060,"warr":18650,"tcs":11860,"i13":47707},{"g":"V AMT","s":"QA","grp":"Turbo Petrol","f":"Petrol","ex":1278000,"ri":73073,"rc":138056,"i33":100797,"acc":21725,"cer":20060,"warr":18650,"tcs":12780,"i13":50106},{"g":"V MT DT","s":"QB","grp":"Turbo Petrol","f":"Petrol","ex":1152000,"ri":66666,"rc":125243,"i33":93261,"acc":21725,"cer":20060,"warr":16467,"tcs":11520,"i13":46820},{"g":"V AT DT","s":"QA","grp":"Turbo Petrol","f":"Petrol","ex":1294000,"ri":73887,"rc":139683,"i33":101753,"acc":21725,"cer":20060,"warr":18650,"tcs":12940,"i13":50522}]},{"name":"Rumion","variants":[{"g":"E MT","s":"MG","grp":"","f":"Petrol","ex":979000,"ri":48747,"rc":90704,"i33":85528,"acc":32000,"cer":25000,"warr":19311,"tcs":0,"i13":52452},{"g":"S MT","s":"MF","grp":"","f":"Petrol","ex":1077000,"ri":52947,"rc":99104,"i33":91367,"acc":32000,"cer":25000,"warr":19311,"tcs":10770,"i13":55401},{"g":"G MT","s":"MD","grp":"","f":"Petrol","ex":1193000,"ri":57919,"rc":109047,"i33":97861,"acc":32000,"cer":25000,"warr":19311,"tcs":11930,"i13":58894},{"g":"V MT","s":"MB","grp":"","f":"Petrol","ex":1270000,"ri":61219,"rc":115647,"i33":102171,"acc":32000,"cer":25000,"warr":19311,"tcs":12700,"i13":61211},{"g":"S AT","s":"ME","grp":"","f":"Petrol","ex":1235000,"ri":59719,"rc":112647,"i33":100211,"acc":32000,"cer":25000,"warr":19311,"tcs":12350,"i13":60159},{"g":"G AT","s":"MC","grp":"","f":"Petrol","ex":1344000,"ri":64390,"rc":121990,"i33":106313,"acc":32000,"cer":25000,"warr":19311,"tcs":13440,"i13":63440},{"g":"V AT","s":"MA","grp":"","f":"Petrol","ex":1421000,"ri":67690,"rc":128590,"i33":110623,"acc":32000,"cer":25000,"warr":19311,"tcs":14210,"i13":65757},{"g":"S MT CNG","s":"M1","grp":"","f":"CNG","ex":1169000,"ri":56890,"rc":106990,"i33":97858,"acc":32000,"cer":25000,"warr":18712,"tcs":11690,"i13":59429}]},{"name":"Urban Cruiser Hyryder","variants":[{"g":"E MT","s":"BH","grp":"Petrol MT","f":"Petrol","ex":1131000,"ri":56561,"rc":105033,"i33":83552,"acc":33500,"cer":25000,"warr":19590,"tcs":11310,"i13":55944},{"g":"S MT","s":"BG","grp":"Petrol MT","f":"Petrol","ex":1282000,"ri":63033,"rc":117976,"i33":90605,"acc":33500,"cer":25000,"warr":19590,"tcs":12820,"i13":60455},{"g":"G MT","s":"BE","grp":"Petrol MT","f":"Petrol","ex":1487000,"ri":71819,"rc":135547,"i33":100183,"acc":33500,"cer":25000,"warr":19590,"tcs":14870,"i13":66581},{"g":"G MT DT","s":"BE","grp":"Petrol MT","f":"Petrol","ex":1507000,"ri":72676,"rc":137261,"i33":101117,"acc":33500,"cer":25000,"warr":19590,"tcs":15070,"i13":67177},{"g":"V MT","s":"BB","grp":"Petrol MT","f":"Petrol","ex":1642000,"ri":78461,"rc":148833,"i33":107424,"acc":33500,"cer":25000,"warr":19590,"tcs":16420,"i13":71212},{"g":"V MT DT","s":"BB","grp":"Petrol MT","f":"Petrol","ex":1662000,"ri":79319,"rc":150547,"i33":108358,"acc":33500,"cer":25000,"warr":19590,"tcs":16620,"i13":71809},{"g":"V AT AWD","s":"BC","grp":"Petrol AT AWD","f":"Petrol","ex":2222000,"ri":103319,"rc":198547,"i33":134519,"acc":33500,"cer":25000,"warr":19924,"tcs":22220,"i13":88542},{"g":"V AT AWD DT","s":"BC","grp":"Petrol AT AWD","f":"Petrol","ex":2242000,"ri":104176,"rc":200261,"i33":135453,"acc":33500,"cer":25000,"warr":19924,"tcs":22420,"i13":89140},{"g":"S AT","s":"BF","grp":"Neo Drive AT","f":"Petrol","ex":1417000,"ri":68819,"rc":129547,"i33":96912,"acc":33500,"cer":25000,"warr":19924,"tcs":14170,"i13":64488},{"g":"G AT","s":"BD","grp":"Neo Drive AT","f":"Petrol","ex":1618000,"ri":77433,"rc":146776,"i33":106304,"acc":33500,"cer":25000,"warr":19924,"tcs":16180,"i13":70494},{"g":"G AT DT","s":"BD","grp":"Neo Drive AT","f":"Petrol","ex":1638000,"ri":78290,"rc":148490,"i33":107236,"acc":33500,"cer":25000,"warr":19924,"tcs":16380,"i13":71093},{"g":"V AT","s":"BA","grp":"Neo Drive AT","f":"Petrol","ex":1767000,"ri":83819,"rc":159547,"i33":113263,"acc":33500,"cer":25000,"warr":19924,"tcs":17670,"i13":74948},{"g":"V AT DT","s":"BA","grp":"Neo Drive AT","f":"Petrol","ex":1787000,"ri":84676,"rc":161261,"i33":114198,"acc":33500,"cer":25000,"warr":19924,"tcs":17870,"i13":75545},{"g":"S AT","s":"U6","grp":"Hybrid","f":"Hybrid","ex":1718000,"ri":81719,"rc":155347,"i33":121823,"acc":33500,"cer":25000,"warr":24658,"tcs":17180,"i13":76471},{"g":"G (O)","s":"U5","grp":"Hybrid","f":"Hybrid","ex":1924000,"ri":90547,"rc":173004,"i33":132832,"acc":33500,"cer":25000,"warr":24658,"tcs":19240,"i13":83088},{"g":"G (O) DT","s":"U5","grp":"Hybrid","f":"Hybrid","ex":1939000,"ri":91190,"rc":174290,"i33":133635,"acc":33500,"cer":25000,"warr":24658,"tcs":19390,"i13":83571},{"g":"V AT","s":"U4","grp":"Hybrid","f":"Hybrid","ex":1999000,"ri":93761,"rc":179433,"i33":137230,"acc":33500,"cer":25000,"warr":24658,"tcs":19990,"i13":86264},{"g":"V AT DT","s":"U4","grp":"Hybrid","f":"Hybrid","ex":2019000,"ri":94619,"rc":181147,"i33":138319,"acc":33500,"cer":25000,"warr":24658,"tcs":20190,"i13":86922},{"g":"S MT CNG","s":"C8","grp":"CNG","f":"CNG","ex":1371000,"ri":66847,"rc":125604,"i33":95711,"acc":33500,"cer":25000,"warr":19040,"tcs":13710,"i13":67703},{"g":"G MT CNG","s":"C7","grp":"CNG","f":"CNG","ex":1572000,"ri":75461,"rc":142833,"i33":105210,"acc":33500,"cer":25000,"warr":19040,"tcs":15720,"i13":70737},{"g":"G MT CNG DT","s":"C7","grp":"CNG","f":"CNG","ex":1592000,"ri":76319,"rc":144547,"i33":106154,"acc":33500,"cer":25000,"warr":19040,"tcs":15920,"i13":71352}]},{"name":"Innova Crysta","variants":[{"g":"2.4 L Gx 7S MT SLF","s":"I9","grp":"","f":"Diesel","ex":1995000,"ri":94590,"rc":180090,"i33":145635,"acc":52500,"cer":30000,"warr":31106,"tcs":19950,"i13":102344},{"g":"2.4 L Gx 8S MT SLF","s":"I8","grp":"","f":"Diesel","ex":1999000,"ri":94761,"rc":180433,"i33":145927,"acc":52500,"cer":30000,"warr":31106,"tcs":19990,"i13":102549},{"g":"2.4 L Gx 7S MT","s":"IW","grp":"","f":"Diesel","ex":1995000,"ri":94590,"rc":180090,"i33":145635,"acc":52500,"cer":30000,"warr":31106,"tcs":19950,"i13":102344},{"g":"2.4 L Gx 8S MT","s":"IV","grp":"","f":"Diesel","ex":1999000,"ri":94761,"rc":180433,"i33":145927,"acc":52500,"cer":30000,"warr":31106,"tcs":19990,"i13":102549},{"g":"2.4 L Gx+ 7S MT","s":"IU","grp":"","f":"Diesel","ex":2141000,"ri":100847,"rc":192604,"i33":156293,"acc":52500,"cer":30000,"warr":31106,"tcs":21410,"i13":109833},{"g":"2.4 L Gx+ 8S MT","s":"IT","grp":"","f":"Diesel","ex":2147000,"ri":101104,"rc":193119,"i33":156731,"acc":52500,"cer":30000,"warr":31106,"tcs":21470,"i13":110141},{"g":"2.4 L Vx 7 Str MT","s":"IS","grp":"","f":"Diesel","ex":2524000,"ri":117261,"rc":225433,"i33":184252,"acc":52500,"cer":30000,"warr":31106,"tcs":25240,"i13":129461},{"g":"2.4 L Vx 8 Str MT","s":"IR","grp":"","f":"Diesel","ex":2529000,"ri":117476,"rc":225861,"i33":184617,"acc":52500,"cer":30000,"warr":31106,"tcs":25290,"i13":129738},{"g":"2.4 L Zx 7 Str MT","s":"IQ","grp":"","f":"Diesel","ex":2696000,"ri":124633,"rc":240176,"i33":196808,"acc":52500,"cer":30000,"warr":31106,"tcs":26960,"i13":138305},{"g":"2.4 L Gx 7S MT SLF","s":"I9","grp":"Platinum Pearl White","f":"Diesel","ex":2009000,"ri":95190,"rc":181290,"i33":146657,"acc":52500,"cer":30000,"warr":31106,"tcs":20090,"i13":103062},{"g":"2.4 L Gx 8S MT SLF","s":"I8","grp":"Platinum Pearl White","f":"Diesel","ex":2013000,"ri":95361,"rc":181633,"i33":146949,"acc":52500,"cer":30000,"warr":31106,"tcs":20130,"i13":103267},{"g":"2.4 L Gx 7S MT","s":"IW","grp":"Platinum Pearl White","f":"Diesel","ex":2009000,"ri":95190,"rc":181290,"i33":146657,"acc":52500,"cer":30000,"warr":31106,"tcs":20090,"i13":103062},{"g":"2.4 L Gx 8S MT","s":"IV","grp":"Platinum Pearl White","f":"Diesel","ex":2013000,"ri":95361,"rc":181633,"i33":146949,"acc":52500,"cer":30000,"warr":31106,"tcs":20130,"i13":103267},{"g":"2.4 L Gx+ 7S MT","s":"IU","grp":"Platinum Pearl White","f":"Diesel","ex":2155000,"ri":101447,"rc":193804,"i33":157315,"acc":52500,"cer":30000,"warr":31106,"tcs":21550,"i13":110552},{"g":"2.4 L Gx+ 8S MT","s":"IT","grp":"Platinum Pearl White","f":"Diesel","ex":2161000,"ri":101704,"rc":194319,"i33":157753,"acc":52500,"cer":30000,"warr":31106,"tcs":21610,"i13":110859},{"g":"2.4 L Vx 7 Str MT","s":"IS","grp":"Platinum Pearl White","f":"Diesel","ex":2538000,"ri":117861,"rc":226633,"i33":185274,"acc":52500,"cer":30000,"warr":31106,"tcs":25380,"i13":130199},{"g":"2.4 L Vx 8 Str MT","s":"IR","grp":"Platinum Pearl White","f":"Diesel","ex":2543000,"ri":118076,"rc":227061,"i33":185639,"acc":52500,"cer":30000,"warr":31106,"tcs":25430,"i13":130456},{"g":"2.4 L Zx 7 Str MT","s":"IQ","grp":"Platinum Pearl White","f":"Diesel","ex":2710000,"ri":125233,"rc":241376,"i33":197830,"acc":52500,"cer":30000,"warr":31106,"tcs":27100,"i13":139023}]},{"name":"Innova Hycross","variants":[{"g":"2.0 L Gx 7 Str AT","s":"C1","grp":"Petrol","f":"Petrol","ex":1959000,"ri":93047,"rc":177004,"i33":136282,"acc":52500,"cer":30000,"warr":31025,"tcs":19590,"i13":116022},{"g":"2.0 L Gx 8 Str AT","s":"C2","grp":"Petrol","f":"Petrol","ex":1964000,"ri":93261,"rc":177433,"i33":136813,"acc":52500,"cer":30000,"warr":31025,"tcs":19640,"i13":116748},{"g":"2.0 L G 7 Str AT SLF","s":"CF","grp":"Metallic Hybrid","f":"Hybrid","ex":1999000,"ri":94761,"rc":180433,"i33":142714,"acc":52500,"cer":30000,"warr":45823,"tcs":19990,"i13":117702},{"g":"2.0 L G 8 Str AT SLF","s":"CG","grp":"Metallic Hybrid","f":"Hybrid","ex":1999000,"ri":94761,"rc":180433,"i33":143245,"acc":52500,"cer":30000,"warr":45823,"tcs":19990,"i13":118052},{"g":"2.0 L Gx 7 Str AT","s":"CD","grp":"Metallic Hybrid","f":"Hybrid","ex":2399000,"ri":111904,"rc":214719,"i33":161921,"acc":52500,"cer":30000,"warr":45823,"tcs":23990,"i13":133759},{"g":"2.0 L Gx 8 Str AT","s":"CE","grp":"Metallic Hybrid","f":"Hybrid","ex":2404000,"ri":112119,"rc":215147,"i33":162247,"acc":52500,"cer":30000,"warr":45823,"tcs":24040,"i13":134708},{"g":"2.0 L Vx 7 Str AT","s":"CB","grp":"Metallic Hybrid","f":"Hybrid","ex":2879000,"ri":132476,"rc":255861,"i33":184190,"acc":52500,"cer":30000,"warr":45823,"tcs":28790,"i13":152963},{"g":"2.0 L Vx 8 Str AT","s":"CC","grp":"Metallic Hybrid","f":"Hybrid","ex":2884000,"ri":132690,"rc":256290,"i33":184954,"acc":52500,"cer":30000,"warr":45823,"tcs":28840,"i13":153519},{"g":"2.0 L Zx 7 Str AT","s":"CA","grp":"Metallic Hybrid","f":"Hybrid","ex":3199000,"ri":146190,"rc":283290,"i33":199448,"acc":52500,"cer":30000,"warr":45823,"tcs":31990,"i13":165785},{"g":"2.0 L Gx 7 Str AT","s":"C1","grp":"Platinum Pearl White Petrol","f":"Petrol","ex":1979000,"ri":93904,"rc":178719,"i33":137116,"acc":52500,"cer":30000,"warr":31025,"tcs":19790,"i13":116801},{"g":"2.0 L Gx 8 Str AT","s":"C2","grp":"Platinum Pearl White Petrol","f":"Petrol","ex":1984000,"ri":94119,"rc":179147,"i33":137865,"acc":52500,"cer":30000,"warr":31025,"tcs":19840,"i13":117350},{"g":"2.0 L G 7 Str AT SLF","s":"CF","grp":"Platinum Pearl White Hybrid","f":"Hybrid","ex":2019000,"ri":95619,"rc":182147,"i33":143657,"acc":52500,"cer":30000,"warr":45823,"tcs":20190,"i13":118504},{"g":"2.0 L G 8 Str AT SLF","s":"CG","grp":"Platinum Pearl White Hybrid","f":"Hybrid","ex":2019000,"ri":95619,"rc":182147,"i33":144122,"acc":52500,"cer":30000,"warr":45823,"tcs":20190,"i13":119035},{"g":"2.0 L Gx 7 Str AT","s":"CD","grp":"Platinum Pearl White Hybrid","f":"Hybrid","ex":2419000,"ri":112761,"rc":216433,"i33":162510,"acc":52500,"cer":30000,"warr":45823,"tcs":24190,"i13":134709},{"g":"2.0 L Gx 8 Str AT","s":"CE","grp":"Platinum Pearl White Hybrid","f":"Hybrid","ex":2424000,"ri":112976,"rc":216861,"i33":163097,"acc":52500,"cer":30000,"warr":45823,"tcs":24240,"i13":135263},{"g":"2.0 L Vx 7 Str AT","s":"CB","grp":"Platinum Pearl White Hybrid","f":"Hybrid","ex":2899000,"ri":133333,"rc":257576,"i33":185487,"acc":52500,"cer":30000,"warr":45823,"tcs":28990,"i13":152941},{"g":"2.0 L Vx 8 Str AT","s":"CC","grp":"Platinum Pearl White Hybrid","f":"Hybrid","ex":2904000,"ri":133547,"rc":258004,"i33":185780,"acc":52500,"cer":30000,"warr":45823,"tcs":29040,"i13":154497},{"g":"2.0 L Zx 7 Str AT","s":"CA","grp":"Platinum Pearl White Hybrid","f":"Hybrid","ex":3219000,"ri":147047,"rc":285004,"i33":200214,"acc":52500,"cer":30000,"warr":45823,"tcs":32190,"i13":166764}]},{"name":"Fortuner","variants":[{"g":"2.8L 4x2 MT LEADER","s":"B7","grp":"","f":"Diesel","ex":3651000,"ri":165561,"rc":322033,"i33":261777,"acc":153500,"cer":30000,"warr":51681,"tcs":36510,"i13":149691},{"g":"2.8L 4x2 AT LEADER","s":"B8","grp":"","f":"Diesel","ex":3872000,"ri":175033,"rc":340976,"i33":277622,"acc":153500,"cer":30000,"warr":51681,"tcs":38720,"i13":158752},{"g":"2.8L 4x2 MT","s":"BJ","grp":"","f":"Diesel","ex":3575000,"ri":162304,"rc":315519,"i33":256328,"acc":153500,"cer":30000,"warr":51681,"tcs":35750,"i13":146575},{"g":"2.8L 4x2 AT","s":"BK/CK","grp":"","f":"Diesel","ex":3799000,"ri":171904,"rc":334719,"i33":272388,"acc":153500,"cer":30000,"warr":51681,"tcs":37990,"i13":155759},{"g":"2.8L 4x4 MT","s":"BI/CI","grp":"","f":"Diesel","ex":3974000,"ri":179404,"rc":349719,"i33":284936,"acc":153500,"cer":30000,"warr":51681,"tcs":39740,"i13":162934},{"g":"2.8L 4x4 AT","s":"BM","grp":"","f":"Diesel","ex":4355000,"ri":195733,"rc":382376,"i33":312254,"acc":153500,"cer":30000,"warr":51681,"tcs":43550,"i13":178555},{"g":"2.8L 4x4 AT GRS","s":"3L","grp":"","f":"Diesel","ex":5097000,"ri":227533,"rc":445976,"i33":365455,"acc":153500,"cer":30000,"warr":51681,"tcs":50970,"i13":208977},{"g":"2.8L 4x2 MT LEADER","s":"B7","grp":"Platinum Pearl White","f":"Diesel","ex":3671000,"ri":166419,"rc":323747,"i33":263211,"acc":153500,"cer":30000,"warr":51681,"tcs":36710,"i13":150511},{"g":"2.8L 4x2 AT LEADER","s":"B8","grp":"Platinum Pearl White","f":"Diesel","ex":3892000,"ri":175890,"rc":342690,"i33":279056,"acc":153500,"cer":30000,"warr":51681,"tcs":38920,"i13":159572},{"g":"2.8L 4x2 MT","s":"BJ","grp":"Platinum Pearl White","f":"Diesel","ex":3595000,"ri":163161,"rc":317233,"i33":257762,"acc":153500,"cer":30000,"warr":51681,"tcs":35950,"i13":147395},{"g":"2.8L 4x2 AT","s":"BK/CK","grp":"Platinum Pearl White","f":"Diesel","ex":3819000,"ri":172761,"rc":336433,"i33":273822,"acc":153500,"cer":30000,"warr":51681,"tcs":38190,"i13":156579},{"g":"2.8L 4x4 MT","s":"BI/CI","grp":"Platinum Pearl White","f":"Diesel","ex":3994000,"ri":180261,"rc":351433,"i33":286370,"acc":153500,"cer":30000,"warr":51681,"tcs":39940,"i13":163754},{"g":"2.8L 4x4 AT","s":"BM","grp":"Platinum Pearl White","f":"Diesel","ex":4375000,"ri":196590,"rc":384090,"i33":313688,"acc":153500,"cer":30000,"warr":51681,"tcs":43750,"i13":179375},{"g":"2.8L 4x2 AT LEGENDER","s":"1L","grp":"Platinum Pearl White","f":"Diesel","ex":4335000,"ri":194876,"rc":380661,"i33":310820,"acc":153500,"cer":30000,"warr":51681,"tcs":43350,"i13":177735},{"g":"2.8L 4x4 MT LEGENDER","s":"2L","grp":"Platinum Pearl White","f":"Diesel","ex":4553000,"ri":204219,"rc":399347,"i33":326450,"acc":153500,"cer":30000,"warr":51681,"tcs":45530,"i13":186673},{"g":"2.8L 4x4 AT LEGENDER","s":"4L","grp":"Platinum Pearl White","f":"Diesel","ex":4877000,"ri":218104,"rc":427119,"i33":349681,"acc":153500,"cer":30000,"warr":51681,"tcs":48770,"i13":199957},{"g":"2.8L 4x4 AT GRS","s":"3L","grp":"Platinum Pearl White","f":"Diesel","ex":5117000,"ri":228390,"rc":447690,"i33":366889,"acc":153500,"cer":30000,"warr":51681,"tcs":51170,"i13":209797}]},{"name":"Camry","variants":[{"g":"METALIC","s":"CM/CS","grp":"","f":"Hybrid","ex":4869000,"ri":215461,"rc":424133,"i33":325199,"acc":140983,"cer":30000,"warr":56727,"tcs":48690,"i13":175453},{"g":"P.WHITE","s":"CM/CS","grp":"","f":"Hybrid","ex":4889000,"ri":216319,"rc":425847,"i33":326337,"acc":140983,"cer":30000,"warr":56727,"tcs":48890,"i13":176019}]},{"name":"Hilux","variants":[{"g":"4x2 GX, AT","s":"XC","grp":"","f":"Diesel","ex":3199000,"ri":143890,"rc":280990,"i33":310892,"acc":87606,"cer":30000,"warr":49759,"tcs":31990,"i13":113792},{"g":"4x4 GX, AT","s":"XB","grp":"","f":"Diesel","ex":3369000,"ri":151176,"rc":295561,"i33":324157,"acc":87606,"cer":30000,"warr":49759,"tcs":33690,"i13":117574},{"g":"4x4 VX, AT","s":"XA","grp":"","f":"Diesel","ex":3669000,"ri":164033,"rc":321276,"i33":347564,"acc":87606,"cer":30000,"warr":50764,"tcs":36690,"i13":145618},{"g":"4x2 GX, AT (PW)","s":"XC","grp":"Platinum Pearl White","f":"Diesel","ex":3219000,"ri":144747,"rc":282704,"i33":312453,"acc":87606,"cer":30000,"warr":49759,"tcs":32190,"i13":133071},{"g":"4x4 GX, AT (PW)","s":"XB","grp":"Platinum Pearl White","f":"Diesel","ex":3389000,"ri":152033,"rc":297276,"i33":325718,"acc":87606,"cer":30000,"warr":49759,"tcs":33890,"i13":118022},{"g":"4x4 VX, AT (PW)","s":"XA","grp":"Platinum Pearl White","f":"Diesel","ex":3689000,"ri":164890,"rc":322990,"i33":349231,"acc":87606,"cer":30000,"warr":50764,"tcs":36890,"i13":124697}]},{"name":"Vellfire","variants":[{"g":"HI GRADE","s":"E4","grp":"","f":"Hybrid","ex":11999000,"ri":1048176,"rc":2076661,"i33":757902,"acc":210474,"cer":40000,"warr":289149,"tcs":119990,"i13":364712},{"g":"VIP GRADE","s":"E5,E6,E7","grp":"","f":"Hybrid","ex":12999000,"ri":1133890,"rc":2248090,"i33":814882,"acc":210474,"cer":40000,"warr":289149,"tcs":129990,"i13":391201}]},{"name":"Land Cruiser 300","variants":[{"g":"ZX","s":"LY-LZ","grp":"","f":"Diesel","ex":21775000,"ri":1886119,"rc":3752547,"i33":1131133,"acc":210474,"cer":50000,"warr":537980,"tcs":217750,"i13":922339},{"g":"GRS","s":"LW-LX","grp":"","f":"Diesel","ex":22493300,"ri":1947687,"rc":3875684,"i33":1166023,"acc":210474,"cer":50000,"warr":537980,"tcs":224933,"i13":951256}]},{"name":"Urban Cruiser Ebella","variants":[{"g":"High Grade","s":"A32U3","grp":"","f":"Electric","ex":2360000,"ri":30666,"rc":53142,"i33":191440,"acc":30000,"cer":30000,"warr":0,"tcs":23600,"i13":88454},{"g":"High DT","s":"A32U3","grp":"","f":"Electric","ex":2380000,"ri":30857,"rc":53523,"i33":192811,"acc":30000,"cer":30000,"warr":0,"tcs":23800,"i13":89040}]}];
+var SB_URL = "https://rsusurcmbmsoyybswauz.supabase.co";
+var SB_KEY = "sb_publishable_j25Orxi9ykki3m3l_cLuyw_486hXTvW";
+var DEALER_KEY = "toyota";
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(n){ return "₹" + Math.round(n||0).toLocaleString("en-IN"); }
+function num(v){ var n = parseFloat(String(v==null?"":v).replace(/[^0-9.]/g,"")); return isNaN(n)?0:n; }
+
+/* ---------- state (in-memory only) ---------- */
+var curM = 0, curV = 0, regType = "ind", insType = "33";
+var edits = {};           // key -> {ex,reg,ins,acc,cer,warr,tcs,accOn,cerOn,warrOn,offer,discount,colour}
+var quoteList = [];       // snapshots, max 3
+var cmpKey = "";          // "m:v" second variant
+var emiOn = false, runOn = false;
+var deviceIdMem = "d-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+var ipLocation = null;
+
+function key(m,v){ return m + ":" + v; }
+function variant(m,v){ return DATA[m].variants[v]; }
+function label(m,v){ var x = variant(m,v); return DATA[m].name + " " + (x.grp ? x.grp + " " : "") + x.g; }
+function defaults(m,v){
+  var x = variant(m,v);
+  return { ex:x.ex, reg:(regType==="ind"?x.ri:x.rc), ins:(insType==="33"?x.i33:x.i13),
+    acc:x.acc, cer:x.cer, warr:x.warr, tcs:x.tcs,
+    accOn:true, cerOn:true, warrOn:true, offer:0, discount:0, colour:"" };
+}
+function state(m,v){
+  var k = key(m,v);
+  if(!edits[k]) edits[k] = defaults(m,v);
+  return edits[k];
+}
+function cur(){ return state(curM,curV); }
+
+/* price rows for a state; TCS row only when ex-showroom > 10 lakh */
+function rowsOf(st){
+  var rows = [
+    {k:"ex",  lab:"Ex-showroom price", val:st.ex, on:true},
+    {k:"reg", lab:"Registration tax (" + (regType==="ind"?"Individual":"Company") + ")", val:st.reg, on:true},
+    {k:"ins", lab:"Toyota Protect Insurance (" + (insType==="33"?"3+3":"1+3") + " Luxury Cover)", val:st.ins, on:true},
+    {k:"acc", lab:"Basic Toyota Genuine Accessories Kit", sub:"God idol aur perfume included", val:st.acc, on:st.accOn, opt:"accOn"},
+    {k:"cer", lab:"T Gloss 3M Ceramic Coating", val:st.cer, on:st.cerOn, opt:"cerOn"},
+    {k:"warr",lab:"Toyota True Warranty", sub:"5 year / 1,00,000 km", val:st.warr, on:st.warrOn, opt:"warrOn"}
+  ];
+  if(st.ex > 1000000) rows.push({k:"tcs", lab:"TCS 1%", val:st.tcs, on:true});
+  return rows;
+}
+function totals(st){
+  var total = 0;
+  rowsOf(st).forEach(function(r){ if(r.on) total += num(r.val); });
+  return { total:total, final: total - num(st.offer) - num(st.discount) };
+}
+
+/* ---------- render: models / variants ---------- */
+function renderModels(){
+  $("models").innerHTML = DATA.map(function(m,i){
+    return '<button type="button" data-m="'+i+'" class="'+(i===curM?"on":"")+'">'+esc(m.name)+"</button>";
+  }).join("");
+}
+function renderVariants(){
+  var q = $("vsearch").value.trim().toLowerCase();
+  $("varSub").textContent = DATA[curM].name + " · " + DATA[curM].variants.length +
+    " variants · price = on-road (Individual, 3+3 insurance, sab optional ke saath)";
+  var html = "", lastGrp = null, shown = 0;
+  DATA[curM].variants.forEach(function(x,v){
+    var hay = (x.grp+" "+x.g+" "+x.f+" "+x.s).toLowerCase();
+    if(q && hay.indexOf(q) < 0) return;
+    shown++;
+    if(x.grp && x.grp !== lastGrp){ html += '<div class="vgroup">'+esc(x.grp)+"</div>"; lastGrp = x.grp; }
+    if(!x.grp) lastGrp = "";
+    var onRoad = x.ex + x.ri + x.i33 + x.acc + x.cer + x.warr + x.tcs;
+    html += '<button type="button" class="vbtn'+(v===curV?" on":"")+'" data-v="'+v+'">' +
+      "<span>"+esc(x.g)+' <small style="color:var(--mut);font-weight:600">'+esc(x.f)+"</small></span>" +
+      '<span class="p">'+fmt(onRoad)+"</span></button>";
+  });
+  $("vlist").innerHTML = shown ? html : '<div class="note" style="padding:12px">Koi variant nahi mila. Search badal kar dekho.</div>';
+}
+
+/* ---------- render: price breakup ---------- */
+function segSet(id,val){
+  Array.prototype.forEach.call($(id).querySelectorAll("button"),function(b){
+    b.classList.toggle("on", b.dataset.v === val);
+  });
+}
+function renderRows(){
+  var st = cur();
+  $("curName").textContent = label(curM,curV) + " · " + variant(curM,curV).f +
+    (variant(curM,curV).s ? " · Suffix " + variant(curM,curV).s : "");
+  segSet("regSeg",regType); segSet("insSeg",insType);
+  $("rows").innerHTML = rowsOf(st).map(function(r){
+    var yn = r.opt ? '<div class="yn"><button type="button" data-yn="'+r.opt+'" data-v="1" class="'+(r.on?"on":"")+'">Yes</button>' +
+      '<button type="button" data-yn="'+r.opt+'" data-v="0" class="'+(!r.on?"on":"")+'">No</button></div>' : "";
+    return '<div class="row'+(r.on?"":" off")+'"><div class="lab">'+esc(r.lab)+
+      (r.sub?"<small>"+esc(r.sub)+"</small>":"")+yn+"</div>" +
+      '<input type="number" inputmode="numeric" min="0" data-row="'+r.k+'" value="'+Math.round(num(r.val))+'" aria-label="'+esc(r.lab)+'"></div>';
+  }).join("");
+  $("offer").value = Math.round(num(st.offer)) || "";
+  $("discount").value = Math.round(num(st.discount)) || "";
+  $("colour").value = st.colour || "";
+  calc();
+}
+function calc(){
+  var st = cur(), t = totals(st);
+  $("totalAmt").textContent = fmt(t.total);
+  $("finalAmt").textContent = fmt(t.final);
+  $("barFinal").textContent = fmt(t.final);
+  var bits = [label(curM,curV), regType==="ind"?"Individual":"Company"];
+  if(num(st.offer)>0) bits.push("Offer −" + fmt(st.offer));
+  if(num(st.discount)>0) bits.push("Discount −" + fmt(st.discount));
+  $("finalSub").textContent = bits.join(" · ");
+  renderCompare(); renderEmi(); renderFuels();
+}
+
+/* ---------- quote list ---------- */
+function snapshot(m,v,st){
+  var t = totals(st);
+  return { model:DATA[m].name, variant:(variant(m,v).grp?variant(m,v).grp+" ":"")+variant(m,v).g,
+    label:label(m,v), fuel:variant(m,v).f, colour:st.colour||"",
+    reg:regType==="ind"?"Individual":"Company",
+    rows:rowsOf(st).map(function(r){ return {k:r.k, lab:r.lab, val:r.on?num(r.val):0, on:r.on}; }),
+    ex:num(st.ex), total:t.total, offer:num(st.offer), discount:num(st.discount), final:t.final };
+}
+function compareTable(items, removable){
+  var labs = [];
+  items.forEach(function(it){ it.rows.forEach(function(r){ if(labs.indexOf(r.lab)<0) labs.push(r.lab); }); });
+  var h = '<table class="cmp"><thead><tr><th>Price breakup</th>' + items.map(function(it,i){
+    return "<th>"+esc(it.label)+(it.colour?"<br><small>"+esc(it.colour)+"</small>":"")+
+      (removable?'<br><button type="button" class="rm" data-rm="'+i+'">Remove</button>':"")+"</th>";
+  }).join("") + "</tr></thead><tbody>";
+  labs.forEach(function(lab){
+    h += "<tr><td>"+esc(lab)+"</td>" + items.map(function(it){
+      var r = it.rows.filter(function(x){return x.lab===lab;})[0];
+      return "<td>"+(r ? (r.on?fmt(r.val):"No") : "—")+"</td>";
+    }).join("") + "</tr>";
+  });
+  function line(name, f, cls){
+    return '<tr class="'+(cls||"")+'"><td>'+name+"</td>" + items.map(function(it){
+      return "<td>"+fmt(f(it))+"</td>"; }).join("") + "</tr>";
+  }
+  h += line("On-road price", function(it){return it.total;});
+  if(items.some(function(it){return it.offer>0;})) h += line("Consumer offer", function(it){return -it.offer;});
+  if(items.some(function(it){return it.discount>0;})) h += line("Discount", function(it){return -it.discount;});
+  h += line("Final on-road price", function(it){return it.final;}, "fin");
+  if(items.length===2){
+    var d = items[1].final - items[0].final;
+    h += '<tr><td>Difference</td><td colspan="2" style="text-align:right;font-weight:700">' +
+      (d===0 ? "Dono ka final price barabar hai" :
+        esc(items[d>0?1:0].label) + " " + fmt(Math.abs(d)) + " zyada hai") + "</td></tr>";
+  }
+  return h + "</tbody></table>";
+}
+function renderList(){
+  $("listSec").style.display = quoteList.length ? "" : "none";
+  if(quoteList.length) $("listTable").innerHTML = compareTable(quoteList, true);
+}
+
+/* ---------- compare two variants ---------- */
+function renderCmpOptions(){
+  var h = '<option value="">— Second variant chuno —</option>';
+  DATA.forEach(function(m,mi){
+    h += '<optgroup label="'+esc(m.name)+'">';
+    m.variants.forEach(function(x,v){
+      h += '<option value="'+mi+":"+v+'">'+esc((x.grp?x.grp+" ":"")+x.g)+" · "+esc(x.f)+"</option>";
+    });
+    h += "</optgroup>";
+  });
+  $("cmpSel").innerHTML = h;
+}
+function cmpItems(){
+  if(!cmpKey) return null;
+  var p = cmpKey.split(":"), m = +p[0], v = +p[1];
+  var st2 = defaults(m,v);
+  st2.offer = num($("cmpOffer").value); st2.discount = num($("cmpDisc").value);
+  return [snapshot(curM,curV,cur()), snapshot(m,v,st2)];
+}
+function renderCompare(){
+  var items = cmpItems();
+  $("cmpTable").innerHTML = items ? compareTable(items,false)
+    : '<div class="note">Second variant chunne par dono ka pura price compare yahan dikhega, aur normal quote PDF mein bhi jud jayega.</div>';
+  $("shareCmp").disabled = !items;
+}
+
+/* ---------- EMI ---------- */
+function emiCalc(final){
+  var down = Math.min(num($("downAmt").value), final);
+  var loan = Math.max(final - down, 0);
+  var r = num($("rate").value) / 1200;
+  return [3,5,7].map(function(y){
+    var n = y*12, m = loan<=0 ? 0 : (r>0 ? loan*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1) : loan/n);
+    return {y:y, monthly:m, total:m*n};
+  }).concat([{down:down, loan:loan}]);
+}
+function renderEmi(){
+  segSet("emiSeg", emiOn?"yes":"no");
+  $("emiBody").style.display = emiOn ? "" : "none";
+  if(!emiOn) return;
+  var final = totals(cur()).final;
+  var res = emiCalc(final), meta = res[3];
+  $("downLab").textContent = fmt(meta.down) + " (" + (final>0?Math.round(meta.down/final*100):0) + "%)";
+  $("loanLab").textContent = "Loan amount: " + fmt(meta.loan) + " · Final price " + fmt(final) + " par";
+  $("emi3").innerHTML = res.slice(0,3).map(function(e){
+    return '<div class="box"><div class="y">'+e.y+' saal</div><div class="m">'+fmt(e.monthly)+
+      '</div><div class="s">per month EMI</div></div>';
+  }).join("");
+}
+
+/* ---------- running cost ---------- */
+var FUELS = [
+  {k:"Petrol",  on:true, price:95,  mil:15, unit:"₹/litre", milUnit:"km/litre"},
+  {k:"Diesel",  on:true, price:90,  mil:16, unit:"₹/litre", milUnit:"km/litre"},
+  {k:"CNG",     on:true, price:80,  mil:25, unit:"₹/kg",    milUnit:"km/kg"},
+  {k:"Hybrid",  on:true, price:95,  mil:22, unit:"₹/litre", milUnit:"km/litre"},
+  {k:"Electric",on:true, price:8,   mil:7,  unit:"₹/unit",  milUnit:"km/unit"}
+];
+function fuelCost(f){
+  var km = num($("kmMonth").value);
+  var perKm = f.mil>0 ? f.price/f.mil : 0;
+  return { perKm:perKm, month:perKm*km, year:perKm*km*12 };
+}
+function renderFuels(){
+  segSet("runSeg", runOn?"yes":"no");
+  $("runBody").style.display = runOn ? "" : "none";
+  if(!runOn) return;
+  var myFuel = variant(curM,curV).f;
+  $("fuels").innerHTML = FUELS.map(function(f,i){
+    var c = fuelCost(f);
+    return '<div class="fuel'+(f.on?"":" off")+'"><div class="fn">'+esc(f.k)+
+      (f.k===myFuel?' <span class="thiscar">· ye car</span>':"")+
+      "<small>"+(f.on ? fmt(c.month)+" / month · "+fmt(c.year)+" / year · ₹"+c.perKm.toFixed(2)+"/km" : "Off — compare mein nahi")+"</small>"+
+      '<div class="yn"><button type="button" data-fuel-on="'+i+'" data-v="1" class="'+(f.on?"on":"")+'">On</button>'+
+      '<button type="button" data-fuel-on="'+i+'" data-v="0" class="'+(!f.on?"on":"")+'">Off</button></div></div>'+
+      '<div><label>Price '+esc(f.unit)+'</label><input type="number" inputmode="decimal" min="0" data-fuel-price="'+i+'" value="'+f.price+'"></div>'+
+      '<div><label>Mileage '+esc(f.milUnit)+'</label><input type="number" inputmode="decimal" min="0" data-fuel-mil="'+i+'" value="'+f.mil+'"></div></div>';
+  }).join("");
+}
+
+/* ---------- quote text / PDF content ---------- */
+function today(){ return new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}); }
+function youLines(){
+  var n = $("youName").value.trim(), p = $("youPhone").value.trim(), out = [];
+  if(n) out.push(n);
+  if(p) out.push("Mobile: " + p);
+  return out;
+}
+function emiTextLines(){
+  if(!emiOn) return [];
+  var final = totals(cur()).final, res = emiCalc(final), meta = res[3];
+  var out = ["EMI (down payment " + fmt(meta.down) + ", loan " + fmt(meta.loan) +
+    ", interest " + num($("rate").value) + "%/year):"];
+  res.slice(0,3).forEach(function(e){ out.push("  " + e.y + " saal: " + fmt(e.monthly) + "/month"); });
+  return out;
+}
+function runTextLines(){
+  if(!runOn) return [];
+  var out = ["Running cost (" + num($("kmMonth").value) + " km/month):"];
+  FUELS.filter(function(f){return f.on;}).forEach(function(f){
+    var c = fuelCost(f);
+    out.push("  " + f.k + ": " + fmt(c.month) + "/month · " + fmt(c.year) + "/year");
+  });
+  return out;
+}
+function singleText(it){
+  var L = ["*Toyota Quotation — Munjani Toyota*", today(), "",
+    "*" + it.label + "* (" + it.fuel + ")"];
+  if(it.colour) L.push("Colour: " + it.colour);
+  L.push("Registration: " + it.reg, "");
+  it.rows.forEach(function(r){ if(r.on) L.push(r.lab + ": " + fmt(r.val)); });
+  L.push("On-road price: " + fmt(it.total));
+  if(it.offer>0) L.push("Consumer offer: −" + fmt(it.offer));
+  if(it.discount>0) L.push("Discount: −" + fmt(it.discount));
+  L.push("*Final on-road price: " + fmt(it.final) + "*");
+  var extra = emiTextLines().concat(runTextLines());
+  if(extra.length) L.push("", extra.join("\n"));
+  var you = youLines();
+  if(you.length) L.push("", you.join("\n"));
+  L.push("", "Prices subject to change. Price ruling at the time of delivery will be applicable.");
+  return L.join("\n");
+}
+function compareText(items){
+  var L = ["*Toyota Quotation Compare — Munjani Toyota*", today(), ""];
+  items.forEach(function(it){
+    L.push("*" + it.label + "* (" + it.fuel + ")" + (it.colour ? " · " + it.colour : ""));
+    it.rows.forEach(function(r){ if(r.on) L.push("  " + r.lab + ": " + fmt(r.val)); });
+    L.push("  On-road price: " + fmt(it.total));
+    if(it.offer>0) L.push("  Consumer offer: −" + fmt(it.offer));
+    if(it.discount>0) L.push("  Discount: −" + fmt(it.discount));
+    L.push("  *Final on-road price: " + fmt(it.final) + "*", "");
+  });
+  var you = youLines();
+  if(you.length) L.push(you.join("\n"), "");
+  L.push("Prices subject to change. Price ruling at the time of delivery will be applicable.");
+  return L.join("\n");
+}
+/* what gets sent: quote list if used, else single (+ compare table in PDF if second variant chosen) */
+function currentQuote(){
+  if(quoteList.length){
+    return { items:quoteList, tx:compareText(quoteList), compare:true,
+      name:"Toyota-Quote-Compare.pdf" };
+  }
+  var it = snapshot(curM,curV,cur());
+  var cmp = cmpItems();
+  return { items:[it], tx:singleText(it), compare:false, cmpItems:cmp,
+    name:"Toyota-" + DATA[curM].name.replace(/[^A-Za-z0-9]+/g,"-") + "-Quote.pdf" };
+}
+
+/* ---------- hand-rolled PDF ---------- */
+function pdfEsc(s){
+  return String(s).replace(/₹/g,"Rs. ").replace(/−/g,"-").replace(/[^\x20-\x7E]/g,"")
+    .replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+}
+function pdfTextW(t,size){
+  /* approx Helvetica-Bold advance widths, enough for centring/wrapping */
+  var w = 0;
+  String(t).split("").forEach(function(c){
+    if(c === " ") w += .278;
+    else if(c >= "0" && c <= "9") w += .556;
+    else if(c === "I" || c === "i" || c === "l" || c === "j") w += .278;
+    else if(c === "M" || c === "m") w += .833;
+    else if(c === "W" || c === "w") w += .944;
+    else if(c >= "A" && c <= "Z") w += .722;
+    else if(".,:;|!".indexOf(c) >= 0) w += .278;
+    else if("()/-".indexOf(c) >= 0) w += .333;
+    else if(c === "+") w += .584;
+    else w += .556;
+  });
+  return w * size;
+}
+function pdfWrap(t,maxW,size){
+  var words = String(t).split(/\s+/).filter(Boolean), lines = [], cur = "";
+  words.forEach(function(word){
+    while(pdfTextW(word,size) > maxW && word.length > 1){
+      var cut = word.length - 1;
+      while(cut > 1 && pdfTextW(word.slice(0,cut),size) > maxW) cut--;
+      if(cur){ lines.push(cur); cur = ""; }
+      lines.push(word.slice(0,cut)); word = word.slice(cut);
+    }
+    var test = cur ? cur + " " + word : word;
+    if(cur && pdfTextW(test,size) > maxW){ lines.push(cur); cur = word; }
+    else cur = test;
+  });
+  if(cur || !lines.length) lines.push(cur);
+  return lines;
+}
+function pdfBuild(lines){
+  /* lines: {t, size, bold, mono, gap, rule, red} text, or
+     {cells:[..], fill:"r g b"|null, white, size} table row; A4, multi-page */
+  var pages = [], curPage = [], y = 812;
+  function newPage(){ pages.push(curPage); curPage = []; y = 812; }
+  lines.forEach(function(l){
+    if(l.cells){
+      var size = l.size || 12;
+      var widths = l.cells.length === 2 ? [255,256] :
+        l.cells.length === 3 ? [191,160,160] : [151,120,120,120];
+      var wrapped = l.cells.map(function(c,i){ return pdfWrap(c, widths[i]-14, size); });
+      var maxLines = Math.max.apply(null, wrapped.map(function(a){ return a.length; }));
+      var rowH = Math.max(size+16, maxLines*(size+4) + 12);
+      if(y - rowH < 36) newPage();
+      var top = y; y -= rowH;
+      curPage.push((l.fill || "1 1 1") + " rg 42 " + y + " 511 " + rowH + " re f");
+      curPage.push("0.77 0.82 0.87 RG 0.7 w 42 " + y + " 511 " + rowH + " re S");
+      var x = 42;
+      widths.forEach(function(w,i){
+        if(i > 0) curPage.push("0.77 0.82 0.87 RG 0.7 w " + x + " " + y + " m " + x + " " + top + " l S");
+        var cellLines = wrapped[i], lh = size + 4;
+        var base = y + (rowH + cellLines.length*lh)/2 - size + 1;
+        cellLines.forEach(function(t,li){
+          var tx = x + (w - pdfTextW(t,size))/2;
+          curPage.push((l.white ? "1 1 1 rg" : "0.05 0.06 0.08 rg") +
+            " BT /F2 " + size + " Tf " + tx.toFixed(1) + " " + (base - li*lh).toFixed(1) +
+            " Td (" + pdfEsc(t) + ") Tj ET");
+        });
+        x += w;
+      });
+      return;
+    }
+    var size2 = l.size || 11, lead = size2 + 6 + (l.gap||0);
+    if(y - lead - (l.need||0) < 36) newPage();
+    y -= lead;
+    if(l.rule){ curPage.push("0.85 0.04 0.12 RG 1.4 w 42 " + (y+8) + " m 553 " + (y+8) + " l S"); }
+    if(l.t){
+      var font = l.mono ? "F3" : (l.bold ? "F2" : "F1");
+      var col = l.red ? "0.85 0.04 0.12 rg" : "0.08 0.09 0.11 rg";
+      curPage.push(col + " BT /" + font + " " + size2 + " Tf 42 " + y + " Td (" + pdfEsc(l.t) + ") Tj ET");
+    }
+  });
+  pages.push(curPage);
+  var objs = [], offsets = [];
+  function add(s){ objs.push(s); }
+  var kids = pages.map(function(_,i){ return (3 + i*2) + " 0 R"; }).join(" ");
+  add("<< /Type /Catalog /Pages 2 0 R >>");
+  add("<< /Type /Pages /Kids [" + kids + "] /Count " + pages.length + " >>");
+  var fontObj = 3 + pages.length*2;
+  pages.forEach(function(p,i){
+    var content = p.join("\n");
+    add("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents " + (4+i*2) +
+        " 0 R /Resources << /Font << /F1 " + fontObj + " 0 R /F2 " + (fontObj+1) +
+        " 0 R /F3 " + (fontObj+2) + " 0 R >> >> >>");
+    add("<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
+  });
+  add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+  add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+  add("<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>");
+  var out = "%PDF-1.4\n";
+  objs.forEach(function(o,i){ offsets[i] = out.length; out += (i+1) + " 0 obj\n" + o + "\nendobj\n"; });
+  var xref = out.length;
+  out += "xref\n0 " + (objs.length+1) + "\n0000000000 65535 f \n";
+  offsets.forEach(function(off){
+    out += ("0000000000" + off).slice(-10) + " 00000 n \n";
+  });
+  out += "trailer\n<< /Size " + (objs.length+1) + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+  var bytes = new Uint8Array(out.length);
+  for(var i=0;i<out.length;i++) bytes[i] = out.charCodeAt(i) & 0xff;
+  return bytes;
+}
+function pad(s,n,right){
+  s = String(s);
+  if(s.length > n) s = s.slice(0,n);
+  var sp = ""; while(sp.length < n - s.length) sp += " ";
+  return right ? sp + s : s + sp;
+}
+function rsFmt(n){ return "Rs " + Math.round(num(n)).toLocaleString("en-IN"); }
+/* Hyundai-style table: light-blue header rows, white price rows ("-" when
+   No / not applicable), light-blue total, grey offer/discount, dark-blue final.
+   One item = 2 columns; compare = label + one column per variant. */
+function quoteTableLines(items){
+  var size = items.length === 1 ? 13 : items.length === 2 ? 11 : 10;
+  var HEAD = "0.91 0.94 0.98", TOTAL = "0.84 0.90 0.96",
+      GREY = "0.93 0.94 0.95", FINAL = "0.04 0.24 0.40";
+  function row(label, values, fill, white, sz){
+    return { cells:[label].concat(values), fill:fill || null,
+      white:!!white, size:sz || size };
+  }
+  function priceOf(it,k){
+    var r = it.rows.filter(function(x){ return x.k === k; })[0];
+    return (r && r.on && num(r.val) > 0) ? rsFmt(r.val) : "-";
+  }
+  function insLabel(it){
+    var r = it.rows.filter(function(x){ return x.k === "ins"; })[0];
+    var t = r && r.lab.indexOf("1+3") >= 0 ? "1+3" : "3+3";
+    return "INSURANCE (" + t + " LUXURY)";
+  }
+  var L = [
+    row("MODEL", items.map(function(it){ return it.model; }), HEAD),
+    row("VARIANT", items.map(function(it){ return it.variant; }), HEAD),
+    row("FUEL TYPE", items.map(function(it){ return it.fuel; }), HEAD),
+    row("COLOUR", items.map(function(it){ return it.colour || "-"; }), HEAD),
+    row("REGISTRATION", items.map(function(it){ return it.reg; }), HEAD),
+    row("EXSHOWROOM", items.map(function(it){ return priceOf(it,"ex"); })),
+    row(insLabel(items[0]), items.map(function(it){ return priceOf(it,"ins"); })),
+    row("RTO", items.map(function(it){ return priceOf(it,"reg"); })),
+    row("BASIC ACCESSORIES(OPT)", items.map(function(it){ return priceOf(it,"acc"); })),
+    row("CERAMIC COATING(OPT)", items.map(function(it){ return priceOf(it,"cer"); })),
+    row("EXTENDED WARRANTY(OPT)", items.map(function(it){ return priceOf(it,"warr"); })),
+    row("TCS 1%", items.map(function(it){ return priceOf(it,"tcs"); })),
+    row("TOTAL ON-ROAD PRICE", items.map(function(it){ return rsFmt(it.total); }), TOTAL),
+    row("CONSUMER OFFER", items.map(function(it){
+      return num(it.offer) > 0 ? rsFmt(it.offer) : "-"; }), GREY),
+    row("ADD DISCOUNT", items.map(function(it){
+      return num(it.discount) > 0 ? rsFmt(it.discount) : "-"; }), GREY),
+    row("FINAL ON-ROAD PRICE", items.map(function(it){ return rsFmt(it.final); }),
+      FINAL, true, size + 1)
+  ];
+  return L;
+}
+function quotePdfLines(q){
+  var L = [
+    {t:"TOYOTA QUOTATION", size:20, bold:true, red:true},
+    {t:"Munjani Toyota  |  " + today(), size:11, gap:2},
+    {t:"", rule:true, gap:10}
+  ];
+  if(q.compare){
+    L.push({t:"Price compare (" + q.items.length + " variants)", size:13, bold:true, gap:8, need:110});
+    L.push({t:"", size:2, gap:4});
+    L = L.concat(quoteTableLines(q.items));
+  } else {
+    L = L.concat(quoteTableLines(q.items));
+    emiTextLines().concat(runTextLines()).forEach(function(s,i){
+      L.push({t:s.replace(/^\s+/,"    "), size:10.5, bold:i===0, gap:i===0?12:0});
+    });
+    if(q.cmpItems){
+      L.push({t:"Price compare with second variant", size:13, bold:true, gap:16, need:110});
+      L.push({t:"", size:2, gap:4});
+      L = L.concat(quoteTableLines(q.cmpItems));
+    }
+  }
+  var you = youLines();
+  if(you.length){
+    L.push({t:"", gap:10});
+    you.forEach(function(s){ L.push({t:s, size:11, bold:true}); });
+  }
+  L.push({t:"", rule:true, gap:14});
+  L.push({t:"Prices are subject to change without notice. Price ruling at the time of", size:9});
+  L.push({t:"delivery will be applicable. Road tax will be charged on actual basis.", size:9});
+  L.push({t:"In case of finance, hypothecation charges of Rs. 1,500 extra over", size:9});
+  L.push({t:"registration charges. RSA is not included in extended warranty price.", size:9});
+  return L;
+}
+function makePdfFile(q){
+  return new File([pdfBuild(quotePdfLines(q))], q.name, {type:"application/pdf"});
+}
+
+/* ---------- Supabase: save quotation + presence (fire-and-forget) ---------- */
+var lastLogKey = "", lastLogTs = 0;
+function sbPost(path, body, prefer){
+  return fetch(SB_URL + path, { method:"POST", keepalive:true,
+    headers:{ apikey:SB_KEY, Authorization:"Bearer " + SB_KEY,
+      "Content-Type":"application/json", Prefer:prefer || "return=minimal" },
+    body:JSON.stringify(body) });
+}
+function logQuote(q){
+  try{
+    if(typeof fetch !== "function") return;
+    var now = Date.now();
+    if(q.tx === lastLogKey && now - lastLogTs < 120000) return; /* 2-min dedupe */
+    lastLogKey = q.tx; lastLogTs = now;
+    var items = q.items;
+    function sum(f){ return items.reduce(function(a,it){ return a + (f(it)||0); },0); }
+    function join(f){ return items.map(f).filter(Boolean).join(" + "); }
+    var row = { model:join(function(it){return it.model;}),
+      variant:join(function(it){return it.variant;}),
+      fuel:join(function(it){return it.fuel;}),
+      colour:join(function(it){return it.colour;}),
+      registration:items[0].reg || "", ex_showroom:sum(function(it){return it.ex;}),
+      total_price:sum(function(it){return it.total;}),
+      consumer_offer:sum(function(it){return it.offer;}),
+      discount:sum(function(it){return it.discount;}),
+      final_price:sum(function(it){return it.final;}),
+      quote_text:q.tx, device_id:deviceIdMem, dealer:DEALER_KEY,
+      location:ipLocation || null, latitude:null, longitude:null };
+    /* customer WhatsApp number is never saved */
+    sbPost("/rest/v1/quotations", row).then(function(r){
+      if(r.ok) return;
+      var r2 = Object.assign({},row);
+      delete r2.location; delete r2.latitude; delete r2.longitude;
+      return sbPost("/rest/v1/quotations", r2).then(function(r3){
+        if(r3.ok) return;
+        var r4 = Object.assign({},r2); delete r4.dealer;
+        return sbPost("/rest/v1/quotations", r4).then(function(r5){
+          if(!r5.ok && lastLogKey===q.tx) lastLogKey = "";
+        });
+      });
+    }).catch(function(){ if(lastLogKey===q.tx) lastLogKey = ""; });
+  }catch(e){}
+}
+function ensureIpLocation(){
+  if(ipLocation || typeof fetch !== "function") return;
+  fetch("https://ipapi.co/json/").then(function(r){ return r.ok ? r.json() : null; })
+  .then(function(j){
+    if(j && !j.error && j.city)
+      ipLocation = [j.city, j.region, j.country_name].filter(Boolean).join(", ");
+    else throw 0;
+  }).catch(function(){
+    fetch("https://ipwho.is/").then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      if(j && j.success !== false && j.city)
+        ipLocation = [j.city, j.region, j.country].filter(Boolean).join(", ");
+    }).catch(function(){});
+  });
+}
+function presenceBeat(){
+  try{
+    if(typeof fetch !== "function") return;
+    if(document.visibilityState && document.visibilityState !== "visible") return;
+    ensureIpLocation();
+    var body = { device_id:deviceIdMem, last_seen:new Date().toISOString(), dealer:DEALER_KEY };
+    if(ipLocation) body.location = ipLocation;
+    var beat = function(b){
+      return sbPost("/rest/v1/app_presence?on_conflict=device_id", b,
+        "resolution=merge-duplicates,return=minimal");
+    };
+    beat(body).then(function(r){
+      if(!r.ok){ var b2 = Object.assign({},body); delete b2.dealer; return beat(b2); }
+    }).catch(function(){});
+  }catch(e){}
+}
+
+/* ---------- actions ---------- */
+function setMsg(id, text, ok){
+  var el = $(id); el.textContent = text || "";
+  el.className = "msg " + (text ? (ok ? "ok" : "err") : "");
+}
+function waNumber(){
+  var d = $("wn").value.replace(/\D/g,"");
+  if(d.length === 12 && d.indexOf("91") === 0) d = d.slice(2);
+  if(d.length === 11 && d.charAt(0) === "0") d = d.slice(1);
+  return d.length === 10 ? d : "";
+}
+async function sharePdfFile(file){
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file]}); return "shared"; }   /* PDF only, no caption */
+    catch(e){ if(e && e.name === "AbortError") return "cancelled"; }
+  }
+  return "unsupported";
+}
+function downloadFile(file){
+  var url = URL.createObjectURL(file);
+  var a = document.createElement("a");
+  a.href = url; a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+async function sendWaPdf(){
+  var q = currentQuote(); logQuote(q);
+  var n = waNumber();
+  var res = await sharePdfFile(makePdfFile(q));
+  if(res === "shared")
+    setMsg("waMsg", n ? "Share screen se WhatsApp chuno, phir +91 " + n + " wali chat chuno." :
+      "Share screen se WhatsApp chuno, phir customer ki chat chuno.", true);
+  else if(res === "cancelled") setMsg("waMsg", "", true);
+  else { downloadFile(makePdfFile(q));
+    setMsg("waMsg", "Is browser mein share nahi hua, PDF download ho gaya — WhatsApp mein attach karke bhej do.", true); }
+}
+async function downloadPdf(){
+  var q = currentQuote(); logQuote(q);
+  var file = makePdfFile(q);
+  var res = await sharePdfFile(file);
+  if(res === "unsupported"){ downloadFile(file); setMsg("st","PDF download ho gaya.",true); }
+  else if(res === "shared") setMsg("st","PDF share ho gaya.",true);
+}
+function openPdf(){
+  var q = currentQuote(); logQuote(q);
+  var url = URL.createObjectURL(makePdfFile(q));
+  if(!window.open(url,"_blank")) setMsg("st","Popup band hai — Download PDF use karo.",false);
+}
+async function shareQuote(){
+  var q = currentQuote(); logQuote(q);
+  var res = await sharePdfFile(makePdfFile(q));
+  if(res === "unsupported"){ downloadFile(makePdfFile(q)); setMsg("st","Share nahi hua, PDF download ho gaya.",true); }
+}
+async function shareCompare(){
+  var items = cmpItems(); if(!items) return;
+  var q = { items:items, tx:compareText(items), compare:true, name:"Toyota-Compare.pdf" };
+  logQuote(q);
+  var res = await sharePdfFile(makePdfFile(q));
+  if(res === "unsupported"){ downloadFile(makePdfFile(q)); setMsg("st","Compare PDF download ho gaya.",true); }
+  else if(res === "shared") setMsg("st","Compare PDF share ho gaya.",true);
+}
+function sendWaText(){
+  var n = waNumber();
+  if(!n){ setMsg("waMsg","Sahi 10-digit customer number daalo.",false); $("wn").focus(); return; }
+  var q = currentQuote(); logQuote(q);
+  window.open("https://wa.me/91" + n + "?text=" + encodeURIComponent(q.tx), "_blank");
+  setMsg("waMsg","WhatsApp chat khul gayi — wahan Send dabao.",true);
+}
+
+/* ---------- events ---------- */
+$("models").addEventListener("click", function(e){
+  var b = e.target.closest("[data-m]"); if(!b) return;
+  curM = +b.dataset.m; curV = 0; $("vsearch").value = "";
+  renderModels(); renderVariants(); renderRows();
+});
+$("vlist").addEventListener("click", function(e){
+  var b = e.target.closest("[data-v]"); if(!b) return;
+  curV = +b.dataset.v; renderVariants(); renderRows();
+});
+$("vsearch").addEventListener("input", renderVariants);
+$("regSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-v]"); if(!b || b.dataset.v === regType) return;
+  regType = b.dataset.v;
+  Object.keys(edits).forEach(function(k){
+    var p = k.split(":");
+    edits[k].reg = regType === "ind" ? variant(+p[0],+p[1]).ri : variant(+p[0],+p[1]).rc;
+  });
+  renderRows();
+});
+$("insSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-v]"); if(!b || b.dataset.v === insType) return;
+  insType = b.dataset.v;
+  Object.keys(edits).forEach(function(k){
+    var p = k.split(":");
+    edits[k].ins = insType === "33" ? variant(+p[0],+p[1]).i33 : variant(+p[0],+p[1]).i13;
+  });
+  renderRows();
+});
+$("rows").addEventListener("input", function(e){
+  var inp = e.target.closest("[data-row]"); if(!inp) return;
+  var st = cur(), k = inp.dataset.row;
+  st[k] = num(inp.value);
+  if(k === "ex"){
+    /* TCS auto 1% above 10 lakh; row shows/hides with ex-showroom */
+    st.tcs = st.ex > 1000000 ? Math.round(st.ex * 0.01) : 0;
+    var tcsInp = $("rows").querySelector('[data-row="tcs"]');
+    if(st.ex > 1000000 && !tcsInp){ renderRows(); return; }
+    if(st.ex <= 1000000 && tcsInp){ renderRows(); return; }
+    if(tcsInp) tcsInp.value = st.tcs;
+  }
+  calc();
+});
+$("rows").addEventListener("click", function(e){
+  var b = e.target.closest("[data-yn]"); if(!b) return;
+  cur()[b.dataset.yn] = b.dataset.v === "1";
+  renderRows();
+});
+$("offer").addEventListener("input", function(){ cur().offer = num(this.value); calc(); });
+$("discount").addEventListener("input", function(){ cur().discount = num(this.value); calc(); });
+$("colour").addEventListener("input", function(){ cur().colour = this.value; });
+$("resetPrices").addEventListener("click", function(){
+  delete edits[key(curM,curV)]; renderRows();
+  setMsg("priceMsg","Prices price list wale ho gaye.",true);
+});
+$("addList").addEventListener("click", function(){
+  if(quoteList.length >= 3){ setMsg("priceMsg","Quote list full hai — max 3 variant. Pehle ek remove karo.",false); return; }
+  quoteList.push(snapshot(curM,curV,cur()));
+  renderList();
+  setMsg("priceMsg", label(curM,curV) + " quote list mein add ho gaya (" + quoteList.length + "/3).", true);
+  $("listSec").scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+$("listTable").addEventListener("click", function(e){
+  var b = e.target.closest("[data-rm]"); if(!b) return;
+  quoteList.splice(+b.dataset.rm,1); renderList();
+});
+$("clearList").addEventListener("click", function(){ quoteList = []; renderList(); });
+$("cmpSel").addEventListener("change", function(){ cmpKey = this.value; renderCompare(); });
+$("cmpOffer").addEventListener("input", renderCompare);
+$("cmpDisc").addEventListener("input", renderCompare);
+$("shareCmp").addEventListener("click", shareCompare);
+$("emiSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-v]"); if(!b) return;
+  emiOn = b.dataset.v === "yes";
+  if(emiOn && !num($("downAmt").value))
+    $("downAmt").value = Math.round(totals(cur()).final * num($("downRange").value) / 100);
+  renderEmi();
+});
+$("downRange").addEventListener("input", function(){
+  $("downAmt").value = Math.round(totals(cur()).final * num(this.value) / 100);
+  renderEmi();
+});
+$("downAmt").addEventListener("input", function(){
+  var f = totals(cur()).final;
+  if(f > 0) $("downRange").value = Math.min(90, Math.round(num(this.value)/f*100));
+  renderEmi();
+});
+$("rate").addEventListener("input", renderEmi);
+$("runSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-v]"); if(!b) return;
+  runOn = b.dataset.v === "yes"; renderFuels();
+});
+$("kmMonth").addEventListener("input", renderFuels);
+$("fuels").addEventListener("click", function(e){
+  var b = e.target.closest("[data-fuel-on]"); if(!b) return;
+  FUELS[+b.dataset.fuelOn].on = b.dataset.v === "1"; renderFuels();
+});
+$("fuels").addEventListener("input", function(e){
+  var p = e.target.closest("[data-fuel-price]"), m = e.target.closest("[data-fuel-mil]");
+  if(p) FUELS[+p.dataset.fuelPrice].price = num(p.value);
+  if(m) FUELS[+m.dataset.fuelMil].mil = num(m.value);
+  if(p || m){
+    var keep = document.activeElement;
+    var sel = keep && keep.selectionStart;
+    renderFuels();
+    var again = document.querySelector(p ? '[data-fuel-price="'+p.dataset.fuelPrice+'"]'
+                                         : '[data-fuel-mil="'+m.dataset.fuelMil+'"]');
+    if(again){ again.focus(); try{ again.setSelectionRange(sel,sel); }catch(err){} }
+  }
+});
+function youPreview(){
+  var lines = youLines(), el = $("youPrev");
+  el.style.display = lines.length ? "" : "none";
+  el.textContent = lines.length ? "PDF mein aayega: " + lines.join(" · ") : "";
+}
+$("youName").addEventListener("input", youPreview);
+$("youPhone").addEventListener("input", youPreview);
+$("youClear").addEventListener("click", function(){
+  $("youName").value = ""; $("youPhone").value = ""; youPreview();
+});
+$("wn").addEventListener("input", function(){
+  var n = waNumber();
+  $("waTo").textContent = n ? "Send to: +91 " + n : "";
+});
+$("waPdf").addEventListener("click", sendWaPdf);
+$("barWa").addEventListener("click", sendWaPdf);
+$("waText").addEventListener("click", sendWaText);
+$("dlPdf").addEventListener("click", downloadPdf);
+$("barDl").addEventListener("click", downloadPdf);
+$("openPdf").addEventListener("click", openPdf);
+$("shareQuote").addEventListener("click", shareQuote);
+
+/* ---------- init ---------- */
+renderModels(); renderVariants(); renderCmpOptions(); renderRows(); renderList();
+ensureIpLocation(); presenceBeat();
+setInterval(presenceBeat, 30000);
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "visible") presenceBeat();
+});
+</script>
+</body>
+</html>
