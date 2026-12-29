@@ -204,7 +204,7 @@ input[type=range]{padding:0;accent-color:var(--red);min-height:48px}
   .fuel{grid-template-columns:1fr 80px 80px}
 }
 </style>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#eb0a1e"></head>
 <body>
 <div class="wrap" id="appWrap">
   <header class="top">
@@ -1800,5 +1800,5 @@ document.addEventListener("visibilitychange", function(){
   if(document.visibilityState === "visible") presenceBeat();
 });
 </script>
-</body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;let b=document.createElement('button');b.textContent='📲 Install App';b.style.cssText='position:fixed;right:14px;bottom:150px;z-index:9999;background:#003087;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)';b.onclick=async()=>{b.remove();deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null};document.body.appendChild(b)});</script></body>
 </html>
