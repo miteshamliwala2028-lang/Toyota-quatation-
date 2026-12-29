@@ -11,159 +11,240 @@
 <style>
 :root{
   --red:#eb0a1e; --red-d:#b8071a; --ink:#14161a; --mut:#5c6470;
-  --bg:#eef0f3; --card:rgba(255,255,255,.86); --line:rgba(20,22,26,.12);
+  --bg:#eef0f3; --card:#ffffff; --line:rgba(20,22,26,.13);
   --field:#ffffff; --chip:#f2f3f6; --good:#0a7d3b; --wa:#1faa55;
-  --shadow:0 10px 30px rgba(15,18,25,.10);
+  --shadow:0 6px 22px rgba(15,18,25,.08);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --ink:#f2f3f6; --mut:#a7aeb9; --bg:#0b0c0f; --card:rgba(24,26,31,.88);
-    --line:rgba(255,255,255,.13); --field:#17191f; --chip:#1e2128;
-    --shadow:0 10px 30px rgba(0,0,0,.45); }
+  :root{ --ink:#f2f3f6; --mut:#a7aeb9; --bg:#0b0c0f; --card:#181a1f;
+    --line:rgba(255,255,255,.14); --field:#101216; --chip:#20232a;
+    --shadow:0 6px 22px rgba(0,0,0,.4); }
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:
-  radial-gradient(900px 420px at 110% -60px, rgba(235,10,30,.20), transparent 60%),
-  radial-gradient(700px 380px at -10% 240px, rgba(235,10,30,.10), transparent 60%),
-  var(--bg);
-  color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
-.wrap{max-width:760px;margin:0 auto;padding:14px 14px 8px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 12px}
-.brand{font-size:22px;font-weight:800;letter-spacing:.2px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.45;
+  padding-bottom:calc(156px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 10px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 16px}
+.brand{font-size:24px;font-weight:800;letter-spacing:.2px;line-height:1.2}
 .brand .t{color:var(--red)}
-.brand small{display:block;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.4px;margin-top:2px}
-.admin{flex:none;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;
-  border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;min-height:36px;
-  display:inline-flex;align-items:center;backdrop-filter:blur(10px)}
-.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;
-  box-shadow:var(--shadow);backdrop-filter:blur(12px)}
-.sec h2{margin:0 0 12px;font-size:16px;font-weight:800;letter-spacing:.2px}
-.sec h2 .sub{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:3px}
-.models{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.models button{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);
-  border-radius:13px;padding:12px 6px;font-size:13.5px;font-weight:700;min-height:48px;cursor:pointer;line-height:1.25}
+.brand small{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:3px}
+.easy{display:inline-block;vertical-align:middle;margin-left:8px;font-size:11.5px;font-weight:800;
+  letter-spacing:.5px;text-transform:uppercase;color:var(--red);background:rgba(235,10,30,.10);
+  border:1px solid rgba(235,10,30,.35);border-radius:999px;padding:4px 10px}
+.admin{flex:none;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;
+  border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 16px;min-height:44px;
+  display:inline-flex;align-items:center}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin:0 0 16px;
+  box-shadow:var(--shadow)}
+.sec h2{margin:0 0 14px;font-size:20px;font-weight:800;letter-spacing:.1px;line-height:1.3}
+.sec h2 .stepnum{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+  border-radius:50%;background:var(--red);color:#fff;font-size:16px;margin-right:9px;vertical-align:-6px}
+.sec h2 .sub{display:block;font-size:13.5px;font-weight:600;color:var(--mut);margin-top:6px;line-height:1.45}
+details.fold{padding:0;overflow:hidden}
+details.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:18px;min-height:64px;font-size:18px;font-weight:800}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary .foldhint{flex:none;font-size:12.5px;font-weight:700;color:var(--mut);
+  border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 12px}
+details.fold summary .foldhint::after{content:" ▾"}
+details.fold[open] summary .foldhint::after{content:" ▴"}
+details.fold .foldbody{padding:2px 18px 20px;border-top:1px solid var(--line)}
+details.fold .foldbody>*:first-child{margin-top:14px}
+.models{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:12px}
+.models button{appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+  border-radius:16px;padding:16px 10px;font-size:16.5px;font-weight:800;min-height:64px;cursor:pointer;line-height:1.3;
+  font-family:inherit}
 .models button.on{background:linear-gradient(145deg,var(--red),var(--red-d));color:#fff;border-color:transparent;
-  box-shadow:0 6px 16px rgba(235,10,30,.35)}
-input,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--field);
-  color:var(--ink);padding:9px 11px;font-size:16px;font-family:inherit}
-input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
-label{font-size:12.5px;font-weight:700;color:var(--mut);display:block;margin:0 0 5px}
-.vlist{margin-top:11px;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:13px}
-.vgroup{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--red);
-  padding:9px 12px 4px}
-.vbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;
-  appearance:none;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);
-  padding:11px 12px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:46px;font-family:inherit}
-.vbtn:first-of-type{border-top:0}
-.vbtn .p{flex:none;font-size:13px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
-.vbtn.on{background:rgba(235,10,30,.10);box-shadow:inset 3px 0 0 var(--red)}
+  box-shadow:0 6px 16px rgba(235,10,30,.32)}
+input,select{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);
+  color:var(--ink);padding:12px 14px;font-size:17px;font-family:inherit}
+input[type=search]{min-height:56px;font-size:17px}
+input[type=number]{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+label{font-size:14px;font-weight:700;color:var(--mut);display:block;margin:0 0 7px}
+.recentrow{margin:0 0 12px}
+.recentlab{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+.recentchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.rchip{appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+  border-radius:12px;padding:9px 12px;min-height:42px;font-size:13.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;text-align:left;line-height:1.3}
+.rchip.on{border-color:var(--red);background:rgba(235,10,30,.09)}
+.vtools{margin-top:12px;display:grid;gap:9px}
+.chiprow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chiplab{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--mut);width:40px;flex:none}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+  border-radius:999px;padding:9px 14px;min-height:42px;font-size:14.5px;font-weight:800;
+  cursor:pointer;font-family:inherit;line-height:1.25}
+.chip small{color:var(--mut);font-weight:700;font-size:12.5px}
+.chip.on{background:linear-gradient(145deg,var(--red),var(--red-d));border-color:transparent;color:#fff}
+.chip.on small{color:#ffd7db}
+.sortrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.sortseg{display:flex;background:var(--chip);border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.sortseg button{appearance:none;border:0;background:transparent;color:var(--mut);font-weight:800;
+  font-size:14px;border-radius:9px;padding:8px 12px;min-height:40px;cursor:pointer;font-family:inherit;line-height:1.25}
+.sortseg button.on{background:var(--ink);color:var(--bg)}
+@media (prefers-color-scheme: dark){ .sortseg button.on{background:#f2f3f6;color:#111} }
+.varcount{font-size:13.5px;font-weight:700;color:var(--mut)}
+.clearvar{appearance:none;border:0;background:none;color:var(--red);font-size:13.5px;font-weight:800;
+  cursor:pointer;font-family:inherit;padding:8px 4px;min-height:40px}
+.vlist{margin-top:12px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.vbtn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;
+  appearance:none;border:0;border-top:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:11px 14px;cursor:pointer;min-height:56px;font-family:inherit;line-height:1.3}
+.vbtn:first-child{border-top:0}
+.vmain{min-width:0}
+.vname{display:block;font-size:15.5px;font-weight:800}
+.vsel{color:var(--red);font-weight:800}
+.vmeta{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:2px}
+.vbtn .p{flex:none;font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.vbtn .p small{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;
+  text-transform:uppercase;color:var(--mut)}
+.vbtn.on{background:rgba(235,10,30,.09);box-shadow:inset 4px 0 0 var(--red)}
 .vbtn.on .p{color:var(--red)}
-.seg{display:flex;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--mut);font-weight:700;
-  font-size:13.5px;border-radius:9px;padding:9px 4px;min-height:40px;cursor:pointer;font-family:inherit}
+.seg{display:flex;background:var(--chip);border:1.5px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--mut);font-weight:800;
+  font-size:15px;border-radius:10px;padding:12px 6px;min-height:50px;cursor:pointer;font-family:inherit;line-height:1.3}
 .seg button.on{background:var(--ink);color:var(--bg)}
 @media (prefers-color-scheme: dark){ .seg button.on{background:#f2f3f6;color:#111} }
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rows{margin-top:13px;display:grid;gap:9px}
-.row{display:grid;grid-template-columns:1fr 148px;gap:10px;align-items:center;
-  background:var(--chip);border:1px solid var(--line);border-radius:13px;padding:9px 11px}
-.row .lab{font-size:14px;font-weight:700;line-height:1.3}
-.row .lab small{display:block;font-size:11.5px;font-weight:600;color:var(--mut);margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rows{margin-top:14px;display:grid;gap:11px}
+.row{display:grid;grid-template-columns:1fr 160px;gap:12px;align-items:center;
+  background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.row .lab{font-size:15.5px;font-weight:700;line-height:1.35}
+.row .lab small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:3px}
 .row.off{opacity:.55}
-.yn{display:inline-flex;margin-top:6px;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:2px}
-.yn button{appearance:none;border:0;background:transparent;color:var(--mut);font-size:12px;font-weight:800;
-  border-radius:999px;padding:5px 12px;min-height:28px;cursor:pointer;font-family:inherit}
+.yn{display:inline-flex;margin-top:8px;background:var(--field);border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.yn button{appearance:none;border:0;background:transparent;color:var(--mut);font-size:13.5px;font-weight:800;
+  border-radius:999px;padding:8px 18px;min-height:38px;cursor:pointer;font-family:inherit}
 .yn button.on{background:var(--red);color:#fff}
-.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 2px 0;
-  font-size:15px;font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 2px 0;
+  font-size:17px;font-weight:800}
 .tot .amt{font-variant-numeric:tabular-nums}
-.final{margin-top:12px;border-radius:15px;padding:15px;color:#fff;
+.final{margin-top:14px;border-radius:18px;padding:20px;color:#fff;
   background:linear-gradient(140deg,#23262e,#0c0d10 65%);border:1px solid rgba(255,255,255,.14)}
-.final .fl{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#ffb3ba}
-.final .fa{font-size:31px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
-.final .fs{font-size:12.5px;color:#c9ced8;margin-top:3px}
-.btn{display:block;width:100%;appearance:none;border:0;border-radius:13px;padding:14px 12px;min-height:50px;
-  font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none;margin-top:10px}
+.final .fl{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#ffb3ba}
+.final .fa{font-size:38px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.15}
+.final .fs{font-size:13.5px;color:#c9ced8;margin-top:5px;line-height:1.45}
+.bigactions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.btn{display:block;width:100%;appearance:none;border:0;border-radius:16px;padding:16px 12px;min-height:60px;
+  font-size:16.5px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none;margin-top:12px;line-height:1.3}
+.bigactions .btn{margin-top:0;min-height:64px;font-size:17px}
 .btn.red{background:linear-gradient(145deg,var(--red),var(--red-d));color:#fff;box-shadow:0 6px 16px rgba(235,10,30,.32)}
 .btn.dark{background:var(--ink);color:var(--bg)}
 @media (prefers-color-scheme: dark){ .btn.dark{background:#f2f3f6;color:#111} }
-.btn.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost{background:var(--chip);color:var(--ink);border:1.5px solid var(--line)}
 .btn.wa{background:var(--wa);color:#fff}
 .btn:disabled{opacity:.45}
-.note{font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:9px}
-.msg{font-size:13px;font-weight:700;margin-top:9px;min-height:18px}
+.note{font-size:13.5px;color:var(--mut);line-height:1.55;margin-top:10px}
+.msg{font-size:14.5px;font-weight:700;margin-top:10px;min-height:20px;line-height:1.45}
 .msg.ok{color:var(--good)} .msg.err{color:var(--red)}
-table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
-table.cmp th,table.cmp td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:right;
-  font-variant-numeric:tabular-nums;vertical-align:top}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+table.cmp th,table.cmp td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;
+  font-variant-numeric:tabular-nums;vertical-align:top;word-break:break-word}
 table.cmp th:first-child,table.cmp td:first-child{text-align:left;font-weight:600}
-table.cmp thead th{font-size:12.5px;line-height:1.35}
-table.cmp tr.fin td{font-weight:800;font-size:14.5px;border-bottom:0;color:var(--red)}
-table.cmp td .rm{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:800;color:var(--red);
-  background:none;border:0;cursor:pointer;padding:4px 2px;min-height:28px;font-family:inherit}
-input[type=range]{padding:0;accent-color:var(--red);min-height:40px}
-.emi3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}
-.emi3 .box{background:var(--chip);border:1px solid var(--line);border-radius:13px;padding:11px 8px;text-align:center}
-.emi3 .y{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
-.emi3 .m{font-size:16.5px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
-.emi3 .s{font-size:11.5px;color:var(--mut);margin-top:2px}
-.fuel{display:grid;grid-template-columns:1fr 96px 96px;gap:8px;align-items:end;
-  background:var(--chip);border:1px solid var(--line);border-radius:13px;padding:10px 11px;margin-top:9px}
-.fuel .fn{font-size:14px;font-weight:800}
-.fuel .fn small{display:block;font-size:11.5px;font-weight:600;color:var(--mut);margin-top:2px}
-.fuel.off{opacity:.55}
-.fuel input{min-height:40px;font-size:15px}
+table.cmp thead th{font-size:13px;line-height:1.4}
+table.cmp tr.fin td{font-weight:800;font-size:15px;border-bottom:0;color:var(--red)}
+table.cmp td .rm,table.cmp th .rm{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:800;color:var(--red);
+  background:none;border:0;cursor:pointer;padding:6px 2px;min-height:34px;font-family:inherit}
+input[type=range]{padding:0;accent-color:var(--red);min-height:48px}
+.emi3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.emi3 .box{background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center}
+.emi3 .y{font-size:12.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.emi3 .m{font-size:17.5px;font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums}
+.emi3 .s{font-size:12px;color:var(--mut);margin-top:3px}
+.fuel{display:grid;grid-template-columns:1fr 100px 100px;gap:9px;align-items:end;
+  background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:11px}
+.fuel .fn{font-size:15.5px;font-weight:800;line-height:1.4}
+.fuel .fn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:3px}
+.fuel input{min-height:50px;font-size:16px}
 .thiscar{color:var(--red);font-weight:800}
 .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;
-  background:color-mix(in srgb, var(--bg) 82%, transparent);backdrop-filter:blur(14px);
+  background:color-mix(in srgb, var(--bg) 86%, transparent);backdrop-filter:blur(14px);
   border-top:1px solid var(--line);
-  padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
-.bottombar .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:9px;align-items:center}
-.bottombar .bf{font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
-.bottombar .ba{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
-.bottombar button{appearance:none;border:0;border-radius:12px;min-height:50px;font-size:14px;font-weight:800;
-  cursor:pointer;font-family:inherit;padding:8px 6px}
+  padding:11px 12px calc(11px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+.bottombar .in{max-width:820px;margin:0 auto;display:grid;gap:9px}
+.bottombar .barTop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bottombar .barBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fmtrow{display:flex;align-items:center;gap:12px;margin-top:16px}
+.fmtrow .fmtlab{font-size:14px;font-weight:800;color:var(--mut);flex:none}
+.fmtseg{flex:1;display:flex;background:var(--chip);border:1.5px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.fmtseg button{flex:1;appearance:none;border:0;background:transparent;color:var(--mut);font-weight:800;
+  font-size:16px;border-radius:10px;padding:11px 6px;min-height:48px;cursor:pointer;font-family:inherit;line-height:1.3}
+.fmtseg button.on{background:linear-gradient(145deg,var(--red),var(--red-d));color:#fff}
+.fmtseg.small{flex:none;width:172px;border-radius:12px}
+.fmtseg.small button{min-height:40px;padding:7px 6px;font-size:15px;border-radius:8px}
+.bottombar .bf{font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
+.bottombar .ba{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.bottombar button{appearance:none;border:0;border-radius:14px;min-height:58px;font-size:15.5px;font-weight:800;
+  cursor:pointer;font-family:inherit;padding:10px 6px;line-height:1.25}
 .bottombar .bwa{background:var(--wa);color:#fff}
 .bottombar .bdl{background:linear-gradient(145deg,var(--red),var(--red-d));color:#fff}
 @media (min-width:900px){
-  .wrap{max-width:1240px}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-  .models{grid-template-columns:repeat(4,1fr)}
-  .bottombar .in{max-width:1240px}
-  .vlist{max-height:420px}
-}
-@media (max-width:430px){
+  .wrap{max-width:1180px;padding:22px 20px 12px}
+  .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
   .models{grid-template-columns:repeat(3,1fr)}
-  .row{grid-template-columns:1fr 128px}
-  .fuel{grid-template-columns:1fr 84px 84px}
-  .bottombar .ba{font-size:16.5px}
+  .bottombar .in{max-width:1180px}
+}
+@media (max-width:600px){
+  .two{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr 140px}
+  .fuel{grid-template-columns:1fr 88px 88px;padding:12px}
+  .final .fa{font-size:34px}
+  .bottombar .ba{font-size:17.5px}
+  .bottombar button{font-size:14.5px}
+  .brand{font-size:21px}
+}
+@media (max-width:380px){
+  .bigactions{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr 126px}
+  .fuel{grid-template-columns:1fr 80px 80px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="appWrap">
   <header class="top">
-    <div class="brand"><span class="t">TOYOTA</span> Quick Quote
+    <div class="brand"><span class="t">TOYOTA</span> Quick Quote <span class="easy">Easy Layout</span>
       <small>Munjani Toyota price list · Oct–Dec 2026</small></div>
     <a class="admin" href="admin.html">Admin</a>
   </header>
 
   <div class="cols">
   <div>
-    <section class="sec">
-      <h2>1. Select model</h2>
+    <section class="sec" id="step1">
+      <h2><span class="stepnum">1</span>Choose model</h2>
+      <input id="msearch" type="search" placeholder="Search model — e.g. Fortuner, Innova, Glanza" aria-label="Search model">
       <div class="models" id="models"></div>
     </section>
 
-    <section class="sec">
-      <h2>2. Select variant<span class="sub" id="varSub"></span></h2>
+    <section class="sec" id="step2">
+      <h2><span class="stepnum">2</span>Choose variant<span class="sub" id="varSub"></span></h2>
+      <div class="recentrow" id="recentRow" style="display:none">
+        <div class="recentlab">Recent variant — tap to open</div>
+        <div class="recentchips" id="recentChips"></div>
+      </div>
       <input id="vsearch" type="search" placeholder="Search variant — e.g. V AMT, Hybrid, Legender" aria-label="Search variant">
+      <div class="vtools">
+        <div class="chiprow" id="fuelRow"><span class="chiplab">Fuel</span><span id="fuelChips" style="display:contents"></span></div>
+        <div class="chiprow" id="transRow"><span class="chiplab">Gear</span><span id="transChips" style="display:contents"></span></div>
+        <div class="sortrow"><span class="chiplab">Sort</span>
+          <div class="sortseg" id="sortSeg" role="group" aria-label="Sort variants">
+            <button type="button" data-sort="price" aria-pressed="true">Price low–high</button>
+            <button type="button" data-sort="name" aria-pressed="false">Name A–Z</button>
+          </div>
+          <span class="varcount" id="varCount" aria-live="polite"></span>
+          <button type="button" class="clearvar" id="varClear" style="display:none">Clear filters</button>
+        </div>
+      </div>
       <div class="vlist" id="vlist"></div>
     </section>
 
-    <section class="sec">
-      <h2>3. Price breakup<span class="sub" id="curName"></span></h2>
+    <section class="sec" id="step3">
+      <h2><span class="stepnum">3</span>Price<span class="sub" id="curName"></span></h2>
       <div class="two">
         <div><label>Registration</label>
           <div class="seg" id="regSeg">
@@ -183,7 +264,7 @@ input[type=range]{padding:0;accent-color:var(--red);min-height:40px}
           <input type="number" inputmode="numeric" id="offer" min="0" aria-label="Consumer offer"></div>
         <div class="row"><div class="lab">Discount<small>Minus hoga</small></div>
           <input type="number" inputmode="numeric" id="discount" min="0" aria-label="Discount"></div>
-        <div class="row"><div class="lab">Colour<small>Optional — PDF mein aayega</small></div>
+        <div class="row"><div class="lab">Colour<small>Optional — quote mein aayega</small></div>
           <input type="text" id="colour" placeholder="e.g. Platinum Pearl White" aria-label="Colour" style="text-align:left"></div>
       </div>
       <div class="final">
@@ -191,21 +272,34 @@ input[type=range]{padding:0;accent-color:var(--red);min-height:40px}
         <div class="fa" id="finalAmt"></div>
         <div class="fs" id="finalSub"></div>
       </div>
-      <button class="btn red" id="addList" type="button">Add to quote list (max 3 compare)</button>
+      <div class="fmtrow"><span class="fmtlab">Format</span>
+        <div class="fmtseg" data-fmtseg role="group" aria-label="Quote format">
+          <button type="button" data-fmt="pdf" aria-pressed="true">PDF</button>
+          <button type="button" data-fmt="jpg" aria-pressed="false">JPG</button>
+        </div></div>
+      <div class="bigactions">
+        <button class="btn wa" id="stepWa" type="button">WhatsApp PDF</button>
+        <button class="btn red" id="stepDl" type="button">Download PDF</button>
+      </div>
+      <div class="msg" id="stepMsg" aria-live="polite"></div>
+      <button class="btn ghost" id="addList" type="button">Add to quote list (max 3 compare)</button>
       <button class="btn ghost" id="resetPrices" type="button">Reset prices to price list</button>
+      <div class="note">Edited prices are remembered on this phone</div>
+      <div class="note" id="adminPriceNote">Admin se price update: ON</div>
       <div class="msg" id="priceMsg" aria-live="polite"></div>
     </section>
 
     <section class="sec" id="listSec" style="display:none">
-      <h2>Quote list compare<span class="sub">PDF / WhatsApp mein yehi compare table jayega</span></h2>
+      <h2>Quote list compare<span class="sub" id="listSub">PDF / WhatsApp mein yehi compare table jayega</span></h2>
       <div id="listTable"></div>
       <button class="btn ghost" id="clearList" type="button">Clear list (one variant only)</button>
     </section>
   </div>
 
   <div>
-    <section class="sec">
-      <h2>Compare two variants</h2>
+    <details class="sec fold">
+      <summary>Compare two variants <span class="foldhint">Tap to open</span></summary>
+      <div class="foldbody">
       <label for="cmpSel">Second variant</label>
       <select id="cmpSel"></select>
       <div class="two" style="margin-top:10px">
@@ -216,10 +310,12 @@ input[type=range]{padding:0;accent-color:var(--red);min-height:40px}
       </div>
       <div id="cmpTable" style="margin-top:12px"></div>
       <button class="btn dark" id="shareCmp" type="button">Share compare PDF</button>
-    </section>
+      </div>
+    </details>
 
-    <section class="sec">
-      <h2>EMI calculator</h2>
+    <details class="sec fold">
+      <summary>EMI calculator <span class="foldhint">Tap to open</span></summary>
+      <div class="foldbody">
       <div class="seg" id="emiSeg">
         <button type="button" data-v="no">No</button>
         <button type="button" data-v="yes">Yes — EMI dikhao</button>
@@ -238,10 +334,12 @@ input[type=range]{padding:0;accent-color:var(--red);min-height:40px}
         <div class="note" id="loanLab"></div>
         <div class="emi3" id="emi3"></div>
       </div>
-    </section>
+      </div>
+    </details>
 
-    <section class="sec">
-      <h2>Running cost compare</h2>
+    <details class="sec fold">
+      <summary>Running cost <span class="foldhint">Tap to open</span></summary>
+      <div class="foldbody">
       <div class="seg" id="runSeg">
         <button type="button" data-v="no">No</button>
         <button type="button" data-v="yes">Yes — running cost dikhao</button>
@@ -252,28 +350,18 @@ input[type=range]{padding:0;accent-color:var(--red);min-height:40px}
           <input type="number" inputmode="numeric" id="kmMonth" min="0" value="1000">
         </div>
         <div id="fuels"></div>
-        <div class="note">Price aur mileage apne hisaab se badal sakte ho. Off wala fuel compare aur PDF mein nahi aayega.</div>
+        <div class="note">Sirf selected car ke fuel ka running cost dikhega. Price aur mileage apne hisaab se badal sakte ho — Yes rakha to quote mein bhi aayega.</div>
       </div>
-    </section>
-
-    <section class="sec">
-      <h2>Your details for PDF</h2>
-      <div class="two">
-        <div><label for="youName">Your name</label>
-          <input id="youName" type="text" autocomplete="name" placeholder="Mitesh"></div>
-        <div><label for="youPhone">Your mobile number</label>
-          <input id="youPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="9725874862"></div>
       </div>
-      <div class="note" id="youPrev" style="display:none"></div>
-      <button class="btn ghost" id="youClear" type="button">Clear</button>
-    </section>
+    </details>
 
-    <section class="sec">
-      <h2>WhatsApp to customer</h2>
+    <details class="sec fold">
+      <summary>WhatsApp to customer <span class="foldhint">Tap to open</span></summary>
+      <div class="foldbody">
       <label for="wn">Customer WhatsApp number</label>
       <input id="wn" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number">
       <button class="btn wa" id="waPdf" type="button">Send PDF on WhatsApp</button>
-      <div class="note">WhatsApp website se PDF direct number par attach nahi karne deta. Send PDF dabane se share screen khulegi — WhatsApp chuno, phir customer ki chat chuno. <span id="waTo"></span></div>
+      <div class="note"><span id="waNoteText">WhatsApp website se PDF direct number par attach nahi karne deta. Send PDF dabane se share screen khulegi — WhatsApp chuno, phir customer ki chat chuno.</span> <span id="waTo"></span></div>
       <button class="btn ghost" id="waText" type="button">Send text direct to number</button>
       <div class="note">Text direct se usi number ki WhatsApp chat khulegi, pura quote text ready milega — bas Send dabana hai.</div>
       <div class="msg" id="waMsg" aria-live="polite"></div>
@@ -281,15 +369,39 @@ input[type=range]{padding:0;accent-color:var(--red);min-height:40px}
       <button class="btn red" id="dlPdf" type="button">Download PDF</button>
       <button class="btn ghost" id="openPdf" type="button">Open PDF in new tab</button>
       <div class="msg" id="st" aria-live="polite"></div>
-    </section>
+      </div>
+    </details>
+
+    <details class="sec fold">
+      <summary><span id="settingsLab">Settings — your details for PDF</span> <span class="foldhint">Tap to open</span></summary>
+      <div class="foldbody">
+      <div class="two">
+        <div><label for="youName">Your name</label>
+          <input id="youName" type="text" autocomplete="name" placeholder="Mitesh"></div>
+        <div><label for="youPhone">Your mobile number</label>
+          <input id="youPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="9725874862"></div>
+      </div>
+      <div class="note" id="youPrev" style="display:none"></div>
+      <div class="note">Dealer naam (Munjani Toyota) quote mein hamesha aayega. Naam/number sirf tab aayega jab yahan likha ho.</div>
+      <button class="btn ghost" id="youClear" type="button">Clear</button>
+      </div>
+    </details>
   </div>
   </div>
 </div>
 
-<div class="bottombar"><div class="in">
-  <div><div class="bf">Final on-road</div><div class="ba" id="barFinal"></div></div>
-  <button class="bwa" id="barWa" type="button">WhatsApp PDF</button>
-  <button class="bdl" id="barDl" type="button">Download PDF</button>
+<div class="bottombar" id="bottomBar"><div class="in">
+  <div class="barTop">
+    <div><div class="bf">Final on-road</div><div class="ba" id="barFinal"></div></div>
+    <div class="fmtseg small" data-fmtseg role="group" aria-label="Quote format">
+      <button type="button" data-fmt="pdf" aria-pressed="true">PDF</button>
+      <button type="button" data-fmt="jpg" aria-pressed="false">JPG</button>
+    </div>
+  </div>
+  <div class="barBtns">
+    <button class="bwa" id="barWa" type="button">WhatsApp PDF</button>
+    <button class="bdl" id="barDl" type="button">Download PDF</button>
+  </div>
 </div></div>
 
 <script>
@@ -305,14 +417,302 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
 function fmt(n){ return "₹" + Math.round(n||0).toLocaleString("en-IN"); }
 function num(v){ var n = parseFloat(String(v==null?"":v).replace(/[^0-9.]/g,"")); return isNaN(n)?0:n; }
 
-/* ---------- state (in-memory only) ---------- */
+/* ---------- state ---------- */
 var curM = 0, curV = 0, regType = "ind", insType = "33";
 var edits = {};           // key -> {ex,reg,ins,acc,cer,warr,tcs,accOn,cerOn,warrOn,offer,discount,colour}
 var quoteList = [];       // snapshots, max 3
 var cmpKey = "";          // "m:v" second variant
 var emiOn = false, runOn = false;
+var fmtChoice = "pdf";   /* "pdf" | "jpg" — remembered on this phone */
+var varFuel = "all", varTrans = "all", varSort = "price";  /* variant filters; price low-high is the default sort */
+var recentVariants = [];  /* "m:v" keys, most recent first, remembered on this phone */
 var deviceIdMem = "d-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
 var ipLocation = null;
+
+/* ---------- persistence (this phone only) ----------
+   Remembered: edited prices per variant, your-details, running-cost inputs.
+   The customer WhatsApp number is NEVER saved anywhere. */
+var LS_EDITS = "toyotaQuickQuote.edits.v1";
+var LS_YOU = "toyotaQuickQuote.you.v1";
+var LS_RUN = "toyotaQuickQuote.running.v1";
+var LS_FORMAT = "toyotaQuickQuote.format.v1";
+var LS_RECENT = "toyotaQuickQuote.recentVariants.v1";
+function lsGet(k){
+  try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }
+  catch(e){ return null; }
+}
+function lsSet(k,v){
+  try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
+}
+function lsDel(k){
+  try{ localStorage.removeItem(k); }catch(e){}
+}
+function saveEdits(){
+  lsSet(LS_EDITS, { regType:regType, insType:insType, edits:edits });
+}
+function saveYou(){
+  lsSet(LS_YOU, { name:$("youName").value, phone:$("youPhone").value });
+}
+function saveRunning(){
+  lsSet(LS_RUN, { km:$("kmMonth").value,
+    fuels:FUELS.map(function(f){
+      return { k:f.k, price:f.price, mil:f.mil };
+    }) });
+}
+function loadEdits(){
+  var saved = lsGet(LS_EDITS);
+  if(!saved || typeof saved !== "object") return;
+  if(saved.regType === "ind" || saved.regType === "comp") regType = saved.regType;
+  if(saved.insType === "33" || saved.insType === "13") insType = saved.insType;
+  var src = saved.edits;
+  if(!src || typeof src !== "object") return;
+  var numFields = ["ex","reg","ins","acc","cer","warr","tcs","offer","discount"];
+  var boolFields = ["accOn","cerOn","warrOn"];
+  Object.keys(src).forEach(function(k){
+    var p = k.split(":"), m = +p[0], v = +p[1];
+    if(p.length !== 2 || !DATA[m] || !DATA[m].variants[v]) return;
+    var raw = src[k];
+    if(!raw || typeof raw !== "object") return;
+    var st = defaults(m,v);
+    numFields.forEach(function(f){
+      if(typeof raw[f] === "number" && isFinite(raw[f])) st[f] = raw[f];
+    });
+    boolFields.forEach(function(f){
+      if(typeof raw[f] === "boolean") st[f] = raw[f];
+    });
+    if(typeof raw.colour === "string") st.colour = raw.colour;
+    edits[k] = st;
+  });
+}
+function loadYou(){
+  var saved = lsGet(LS_YOU);
+  if(!saved || typeof saved !== "object") return;
+  if(typeof saved.name === "string") $("youName").value = saved.name;
+  if(typeof saved.phone === "string") $("youPhone").value = saved.phone;
+}
+function loadRunning(){
+  var saved = lsGet(LS_RUN);
+  if(!saved || typeof saved !== "object") return;
+  if(typeof saved.km === "string" || typeof saved.km === "number")
+    $("kmMonth").value = saved.km;
+  if(!Array.isArray(saved.fuels)) return;
+  saved.fuels.forEach(function(sf){
+    if(!sf || typeof sf !== "object") return;
+    FUELS.forEach(function(f){
+      if(f.k !== sf.k) return;
+      if(typeof sf.price === "number" && isFinite(sf.price)) f.price = sf.price;
+      if(typeof sf.mil === "number" && isFinite(sf.mil)) f.mil = sf.mil;
+    });
+  });
+}
+
+/* ---------- Admin price update (option 20) ----------
+   On load, fetch Admin-set prices from Supabase table price_overrides
+   (brand=toyota) and apply them over the built-in price list, so a new
+   price list needs no file upload. The last fetched prices are cached in
+   localStorage and applied instantly on the next open; if the fetch fails
+   (offline, table not set up yet) the app silently keeps the cached or
+   built-in prices. A price the user edited on this phone always wins over
+   the Admin price for that field. */
+/* admin-prices:start */
+var LS_ADMIN_PRICES = "toyotaQuickQuote.adminPrices.v1";
+var PRICE_FIELDS = ["ex","ri","rc","i33","i13","acc","cer","warr","tcs"];
+var BASE_PRICES = DATA.map(function(m){
+  return m.variants.map(function(x){
+    var o = {};
+    PRICE_FIELDS.forEach(function(f){ o[f] = x[f]; });
+    return o;
+  });
+});
+var adminPrices = {};   /* "m:v" -> {ex,ri,rc,i33,i13,acc,cer,warr,tcs} (only set fields) */
+function normName(s){
+  return String(s==null?"":s).toLowerCase().replace(/\s+/g," ").trim();
+}
+function adminRowPrices(row){
+  var src = {};
+  ["prices","data","values","fields"].forEach(function(k){
+    if(row[k] && typeof row[k] === "object")
+      Object.keys(row[k]).forEach(function(f){ src[f] = row[k][f]; });
+  });
+  Object.keys(row).forEach(function(f){ src[f] = row[f]; });
+  /* field/value style row: one price field per row */
+  var fvField = src.field || src.field_name || src.price_field;
+  if(fvField && (src.value != null || src.amount != null))
+    src[fvField] = src.value != null ? src.value : src.amount;
+  var aliases = {
+    ex:["ex","ex_showroom","exshowroom","ex_showroom_price","price_ex_showroom"],
+    ri:["ri","reg_ind","registration_individual","reg_individual","rto_individual","individual_registration"],
+    rc:["rc","reg_comp","registration_company","reg_company","rto_company","company_registration"],
+    i33:["i33","ins33","insurance_33","insurance33","ins_3_3"],
+    i13:["i13","ins13","insurance_13","insurance13","ins_1_3"],
+    acc:["acc","accessories","accessory","basic_accessories"],
+    cer:["cer","ceramic","ceramic_coating"],
+    warr:["warr","warranty","extended_warranty"],
+    tcs:["tcs"]
+  };
+  var out = {};
+  PRICE_FIELDS.forEach(function(f){
+    for(var i=0;i<aliases[f].length;i++){
+      var val = src[aliases[f][i]];
+      if(val == null || val === "") continue;
+      var n = num(val);
+      if(f === "ex" ? n > 0 : n >= 0){ out[f] = n; break; }
+    }
+  });
+  /* single registration / insurance value applies to both choices */
+  if(out.ri == null && out.rc == null && src.reg != null && src.reg !== "")
+    out.ri = out.rc = num(src.reg);
+  if(out.ri == null && out.rc == null && src.registration != null && src.registration !== "")
+    out.ri = out.rc = num(src.registration);
+  if(out.ri == null && out.rc == null && src.rto != null && src.rto !== "")
+    out.ri = out.rc = num(src.rto);
+  if(out.i33 == null && out.i13 == null && src.ins != null && src.ins !== "")
+    out.i33 = out.i13 = num(src.ins);
+  if(out.i33 == null && out.i13 == null && src.insurance != null && src.insurance !== "")
+    out.i33 = out.i13 = num(src.insurance);
+  return out;
+}
+function adminRowKeys(row){
+  var rawKey = row.variant_key || row.vkey || row.key;
+  if(typeof rawKey === "string"){
+    var p = rawKey.split(":");
+    if(p.length === 2 && DATA[+p[0]] && DATA[+p[0]].variants[+p[1]])
+      return [+p[0] + ":" + (+p[1])];
+  }
+  var mi = row.model_index != null ? row.model_index : row.mi;
+  var vi = row.variant_index != null ? row.variant_index : row.vi;
+  if(mi != null && vi != null && DATA[+mi] && DATA[+mi].variants[+vi])
+    return [+mi + ":" + (+vi)];
+  var modelName = normName(row.model || row.model_name);
+  var varName = normName(row.variant || row.variant_name || row.grade || row.g);
+  if(!modelName || !varName) return [];
+  if(varName.indexOf(modelName + " ") === 0)
+    varName = varName.slice(modelName.length + 1);
+  var grp = normName(row.grp || row.group || row.variant_group || row.colour || row.color);
+  var suffix = normName(row.suffix || row.s);
+  var keys = [];
+  DATA.forEach(function(m,mm){
+    if(normName(m.name) !== modelName) return;
+    m.variants.forEach(function(x,vv){
+      var full = normName((x.grp ? x.grp + " " : "") + x.g);
+      if(normName(x.g) !== varName && full !== varName) return;
+      if(grp && normName(x.grp) !== grp) return;
+      if(suffix && normName(x.s) !== suffix) return;
+      keys.push(mm + ":" + vv);
+    });
+  });
+  return keys;
+}
+function normalizeAdminRows(rows){
+  var map = {};
+  if(!Array.isArray(rows)) return map;
+  rows.forEach(function(row){
+    if(!row || typeof row !== "object") return;
+    if(row.brand != null && normName(row.brand) !== "toyota") return;
+    var prices = adminRowPrices(row);
+    if(!Object.keys(prices).length) return;
+    adminRowKeys(row).forEach(function(k){
+      if(!map[k]) map[k] = {};
+      Object.keys(prices).forEach(function(f){ map[k][f] = prices[f]; });
+    });
+  });
+  return map;
+}
+function sanitizeAdminMap(map){
+  var out = {};
+  if(!map || typeof map !== "object") return out;
+  Object.keys(map).forEach(function(k){
+    var p = k.split(":");
+    if(p.length !== 2 || !DATA[+p[0]] || !DATA[+p[0]].variants[+p[1]]) return;
+    var src = map[k];
+    if(!src || typeof src !== "object") return;
+    var o = {};
+    PRICE_FIELDS.forEach(function(f){
+      if(typeof src[f] === "number" && isFinite(src[f]) && src[f] >= 0) o[f] = src[f];
+    });
+    if(Object.keys(o).length) out[+p[0] + ":" + (+p[1])] = o;
+  });
+  return out;
+}
+function adminPriceCount(){
+  return Object.keys(adminPrices).length;
+}
+function updateAdminPriceNote(){
+  var el = $("adminPriceNote");
+  if(!el) return;
+  var n = adminPriceCount();
+  el.textContent = n ?
+    "Admin se updated price lagi hai · " + n + " variant" :
+    "Admin se price update: ON";
+}
+/* Apply a new Admin price map over the built-in list. Fields the user
+   edited on this phone (value differs from both the old effective price
+   and the built-in price) are left untouched — local edits win. */
+function applyAdminPrices(newMap){
+  var prev = adminPrices, changed = false, editsChanged = false;
+  DATA.forEach(function(m,mm){
+    m.variants.forEach(function(x,vv){
+      var k = mm + ":" + vv, st = edits[k];
+      PRICE_FIELDS.forEach(function(f){
+        var base = BASE_PRICES[mm][vv][f];
+        var oldEff = prev[k] && prev[k][f] != null ? prev[k][f] : base;
+        var newEff = newMap[k] && newMap[k][f] != null ? newMap[k][f] : base;
+        if(x[f] !== newEff){ x[f] = newEff; changed = true; }
+        if(!st || oldEff === newEff) return;
+        var sf = null;
+        if(f === "ex" || f === "acc" || f === "cer" || f === "warr" || f === "tcs") sf = f;
+        else if(f === "ri" && regType === "ind") sf = "reg";
+        else if(f === "rc" && regType === "comp") sf = "reg";
+        else if(f === "i33" && insType === "33") sf = "ins";
+        else if(f === "i13" && insType === "13") sf = "ins";
+        if(sf && (st[sf] === oldEff || st[sf] === base || st[sf] === newEff)){
+          if(st[sf] !== newEff){ st[sf] = newEff; editsChanged = true; }
+        }
+      });
+    });
+  });
+  adminPrices = newMap;
+  updateAdminPriceNote();
+  if(editsChanged) saveEdits();
+  return changed;
+}
+function loadCachedAdminPrices(){
+  var cached = lsGet(LS_ADMIN_PRICES);
+  if(cached && typeof cached === "object")
+    applyAdminPrices(sanitizeAdminMap(cached.map));
+}
+function fetchAdminPrices(){
+  if(typeof fetch !== "function") return;
+  var opts = { headers:{ apikey:SB_KEY, Authorization:"Bearer " + SB_KEY } };
+  var timer = null;
+  try{
+    if(typeof AbortController === "function"){
+      var ctl = new AbortController();
+      opts.signal = ctl.signal;
+      timer = setTimeout(function(){ ctl.abort(); }, 8000);
+    }
+  }catch(e){}
+  fetch(SB_URL + "/rest/v1/price_overrides?brand=eq.toyota&select=*", opts)
+  .then(function(r){
+    if(timer) clearTimeout(timer);
+    if(!r.ok) throw 0;
+    return r.json();
+  })
+  .then(function(rows){
+    if(!Array.isArray(rows)) return;
+    var map = normalizeAdminRows(rows);
+    lsSet(LS_ADMIN_PRICES, { map:map, at:Date.now() });
+    if(!applyAdminPrices(map)) return;
+    /* refresh prices on screen, unless the user is typing a price right now */
+    var ae = document.activeElement;
+    var typing = ae && ae.closest &&
+      ae.closest("[data-row], #offer, #discount");
+    if(typing) renderVariants();
+    else renderRows();
+  })
+  .catch(function(){ if(timer) clearTimeout(timer); /* fail silently */ });
+}
+/* admin-prices:end */
 
 function key(m,v){ return m + ":" + v; }
 function variant(m,v){ return DATA[m].variants[v]; }
@@ -351,27 +751,139 @@ function totals(st){
 
 /* ---------- render: models / variants ---------- */
 function renderModels(){
-  $("models").innerHTML = DATA.map(function(m,i){
-    return '<button type="button" data-m="'+i+'" class="'+(i===curM?"on":"")+'">'+esc(m.name)+"</button>";
+  var q = ($("msearch") ? $("msearch").value : "").trim().toLowerCase();
+  var html = "", shown = 0;
+  DATA.forEach(function(m,i){
+    if(q && m.name.toLowerCase().indexOf(q) < 0) return;
+    shown++;
+    html += '<button type="button" data-m="'+i+'" class="'+(i===curM?"on":"")+'">'+esc(m.name)+"</button>";
+  });
+  $("models").innerHTML = shown ? html :
+    '<div class="note" style="grid-column:1/-1;padding:6px 2px">Koi model nahi mila. Search badal kar dekho.</div>';
+}
+/* Manual / Automatic from the variant name; hybrids, the EV and the
+   Land Cruiser are automatic even though the name has no AT in it. */
+function gearOf(m,x){
+  var t = ((x.grp||"") + " " + x.g).toUpperCase();
+  if(/\bAMT\b/.test(t)) return {cat:"auto", lab:"AMT"};
+  if(/\b(AT|CVT|DCT)\b/.test(t)) return {cat:"auto", lab:"Automatic"};
+  if(/\bMT\b/.test(t)) return {cat:"manual", lab:"Manual"};
+  if(x.f === "Hybrid" || x.f === "Electric" || DATA[m].name === "Land Cruiser 300")
+    return {cat:"auto", lab:"Automatic"};
+  return {cat:"manual", lab:"Manual"};
+}
+/* On-road price shown in the variant list: current registration/insurance
+   choice, and the edited prices if this variant was edited before. */
+function variantOnRoad(m,v){
+  var st = edits[key(m,v)];
+  if(st) return totals(st).total;
+  var x = variant(m,v);
+  return x.ex + (regType==="ind"?x.ri:x.rc) + (insType==="33"?x.i33:x.i13) +
+    x.acc + x.cer + x.warr + x.tcs;
+}
+function cheapestVariant(m){
+  var best = 0, bestPrice = Infinity;
+  DATA[m].variants.forEach(function(x,v){
+    var pr = variantOnRoad(m,v);
+    if(pr < bestPrice){ bestPrice = pr; best = v; }
+  });
+  return best;
+}
+function loadRecent(){
+  var saved = lsGet(LS_RECENT);
+  if(!Array.isArray(saved)) return;
+  recentVariants = saved.filter(function(k,i){
+    if(typeof k !== "string" || saved.indexOf(k) !== i) return false;
+    var p = k.split(":");
+    return p.length === 2 && DATA[+p[0]] && DATA[+p[0]].variants[+p[1]];
+  }).slice(0,6);
+}
+function rememberRecent(){
+  var k = key(curM,curV);
+  recentVariants = [k].concat(recentVariants.filter(function(x){ return x !== k; })).slice(0,6);
+  lsSet(LS_RECENT, recentVariants);
+}
+function renderRecent(){
+  var row = $("recentRow");
+  if(!recentVariants.length){ row.style.display = "none"; return; }
+  row.style.display = "";
+  $("recentChips").innerHTML = recentVariants.slice(0,4).map(function(k){
+    var p = k.split(":"), m = +p[0], v = +p[1];
+    return '<button type="button" class="rchip'+(m===curM && v===curV ? " on" : "") +
+      '" data-recent="'+k+'">'+esc(label(m,v))+" · "+fmt(variantOnRoad(m,v))+"</button>";
   }).join("");
 }
+function clearVariantFilters(){
+  varFuel = "all"; varTrans = "all"; $("vsearch").value = "";
+  renderVariants();
+}
 function renderVariants(){
-  var q = $("vsearch").value.trim().toLowerCase();
-  $("varSub").textContent = DATA[curM].name + " · " + DATA[curM].variants.length +
-    " variants · price = on-road (Individual, 3+3 insurance, sab optional ke saath)";
-  var html = "", lastGrp = null, shown = 0;
-  DATA[curM].variants.forEach(function(x,v){
-    var hay = (x.grp+" "+x.g+" "+x.f+" "+x.s).toLowerCase();
-    if(q && hay.indexOf(q) < 0) return;
-    shown++;
-    if(x.grp && x.grp !== lastGrp){ html += '<div class="vgroup">'+esc(x.grp)+"</div>"; lastGrp = x.grp; }
-    if(!x.grp) lastGrp = "";
-    var onRoad = x.ex + x.ri + x.i33 + x.acc + x.cer + x.warr + x.tcs;
-    html += '<button type="button" class="vbtn'+(v===curV?" on":"")+'" data-v="'+v+'">' +
-      "<span>"+esc(x.g)+' <small style="color:var(--mut);font-weight:600">'+esc(x.f)+"</small></span>" +
-      '<span class="p">'+fmt(onRoad)+"</span></button>";
+  var model = DATA[curM], total = model.variants.length;
+  var items = model.variants.map(function(x,v){
+    return {x:x, v:v, price:variantOnRoad(curM,v), gear:gearOf(curM,x),
+      name:(x.grp ? x.grp + " " : "") + x.g};
   });
-  $("vlist").innerHTML = shown ? html : '<div class="note" style="padding:12px">Koi variant nahi mila. Search badal kar dekho.</div>';
+  /* filter chips only for fuels / gear types this model actually has */
+  var fuelOrder = ["Petrol","Diesel","CNG","Hybrid","Electric"];
+  var fuels = fuelOrder.filter(function(f){
+    return items.some(function(it){ return it.x.f === f; }); });
+  var cats = ["manual","auto"].filter(function(c){
+    return items.some(function(it){ return it.gear.cat === c; }); });
+  if(varFuel !== "all" && fuels.indexOf(varFuel) < 0) varFuel = "all";
+  if(varTrans !== "all" && cats.indexOf(varTrans) < 0) varTrans = "all";
+  function chip(attr,val,lab,count){
+    var on = (attr === "data-fuel" ? varFuel : varTrans) === val;
+    return '<button type="button" class="chip'+(on?" on":"")+'" '+attr+'="'+val+
+      '" aria-pressed="'+on+'">'+esc(lab)+' <small>'+count+"</small></button>";
+  }
+  $("fuelRow").style.display = fuels.length > 1 ? "" : "none";
+  $("fuelChips").innerHTML = chip("data-fuel","all","All",total) + fuels.map(function(f){
+    return chip("data-fuel",f,f,items.filter(function(it){ return it.x.f === f; }).length);
+  }).join("");
+  $("transRow").style.display = cats.length > 1 ? "" : "none";
+  $("transChips").innerHTML = chip("data-trans","all","All",total) + cats.map(function(c){
+    return chip("data-trans",c,c==="manual"?"Manual":"Automatic",
+      items.filter(function(it){ return it.gear.cat === c; }).length);
+  }).join("");
+  Array.prototype.forEach.call($("sortSeg").querySelectorAll("button"),function(b){
+    var on = b.dataset.sort === varSort;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+  });
+  /* search: every word must match, so "v amt" and "hybrid zx" work */
+  var tokens = $("vsearch").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  var shownItems = items.filter(function(it){
+    if(varFuel !== "all" && it.x.f !== varFuel) return false;
+    if(varTrans !== "all" && it.gear.cat !== varTrans) return false;
+    if(!tokens.length) return true;
+    var hay = (model.name+" "+it.name+" "+it.x.f+" "+it.x.s+" "+it.gear.lab+" "+
+      (it.gear.cat==="manual"?"manual":"automatic")).toLowerCase();
+    return tokens.every(function(t){ return hay.indexOf(t) >= 0; });
+  });
+  shownItems.sort(function(a,b){
+    if(varSort === "name"){
+      var byName = a.name.localeCompare(b.name);
+      return byName !== 0 ? byName : a.price - b.price;
+    }
+    return a.price !== b.price ? a.price - b.price : a.name.localeCompare(b.name);
+  });
+  $("varSub").textContent = model.name + " · " + total + " variants · on-road price (" +
+    (regType==="ind"?"Individual":"Company") + ", " +
+    (insType==="33"?"3+3":"1+3") + " insurance)";
+  $("varCount").textContent = "Showing " + shownItems.length + " of " + total + " variants";
+  $("varClear").style.display =
+    (tokens.length || varFuel !== "all" || varTrans !== "all") ? "" : "none";
+  renderRecent();
+  $("vlist").innerHTML = shownItems.length ? shownItems.map(function(it){
+    var on = it.v === curV;
+    return '<button type="button" class="vbtn'+(on?" on":"")+'" data-v="'+it.v+
+      '" aria-pressed="'+on+'"><span class="vmain"><span class="vname">'+esc(it.name)+
+      (on ? ' <span class="vsel">✓ Selected</span>' : "") +
+      '</span><span class="vmeta">'+esc(it.x.f)+" · "+esc(it.gear.lab)+
+      " · Ex-showroom "+fmt(it.x.ex)+'</span></span>' +
+      '<span class="p"><small>On-road</small>'+fmt(it.price)+"</span></button>";
+  }).join("") :
+    '<div class="note" style="padding:14px">Koi variant nahi mila. ' +
+    '<button type="button" class="clearvar" data-clearvar="1">Clear search &amp; filters</button></div>';
 }
 
 /* ---------- render: price breakup ---------- */
@@ -406,6 +918,7 @@ function calc(){
   if(num(st.offer)>0) bits.push("Offer −" + fmt(st.offer));
   if(num(st.discount)>0) bits.push("Discount −" + fmt(st.discount));
   $("finalSub").textContent = bits.join(" · ");
+  renderVariants();
   renderCompare(); renderEmi(); renderFuels();
 }
 
@@ -474,7 +987,7 @@ function cmpItems(){
 function renderCompare(){
   var items = cmpItems();
   $("cmpTable").innerHTML = items ? compareTable(items,false)
-    : '<div class="note">Second variant chunne par dono ka pura price compare yahan dikhega, aur normal quote PDF mein bhi jud jayega.</div>';
+    : '<div class="note">Second variant chunne par dono ka pura price compare yahan dikhega, aur normal quote mein bhi jud jayega.</div>';
   $("shareCmp").disabled = !items;
 }
 
@@ -502,14 +1015,19 @@ function renderEmi(){
   }).join("");
 }
 
-/* ---------- running cost ---------- */
+/* ---------- running cost: only the selected car's fuel ---------- */
 var FUELS = [
-  {k:"Petrol",  on:true, price:95,  mil:15, unit:"₹/litre", milUnit:"km/litre"},
-  {k:"Diesel",  on:true, price:90,  mil:16, unit:"₹/litre", milUnit:"km/litre"},
-  {k:"CNG",     on:true, price:80,  mil:25, unit:"₹/kg",    milUnit:"km/kg"},
-  {k:"Hybrid",  on:true, price:95,  mil:22, unit:"₹/litre", milUnit:"km/litre"},
-  {k:"Electric",on:true, price:8,   mil:7,  unit:"₹/unit",  milUnit:"km/unit"}
+  {k:"Petrol",  price:95,  mil:15, unit:"₹/litre", milUnit:"km/litre"},
+  {k:"Diesel",  price:90,  mil:16, unit:"₹/litre", milUnit:"km/litre"},
+  {k:"CNG",     price:80,  mil:25, unit:"₹/kg",    milUnit:"km/kg"},
+  {k:"Hybrid",  price:95,  mil:22, unit:"₹/litre", milUnit:"km/litre"},
+  {k:"Electric",price:8,   mil:7,  unit:"₹/unit",  milUnit:"km/unit"}
 ];
+function myFuelEntry(){
+  var myFuel = variant(curM,curV).f;
+  for(var i=0;i<FUELS.length;i++) if(FUELS[i].k === myFuel) return { f:FUELS[i], i:i };
+  return { f:FUELS[0], i:0 };
+}
 function fuelCost(f){
   var km = num($("kmMonth").value);
   var perKm = f.mil>0 ? f.price/f.mil : 0;
@@ -519,17 +1037,12 @@ function renderFuels(){
   segSet("runSeg", runOn?"yes":"no");
   $("runBody").style.display = runOn ? "" : "none";
   if(!runOn) return;
-  var myFuel = variant(curM,curV).f;
-  $("fuels").innerHTML = FUELS.map(function(f,i){
-    var c = fuelCost(f);
-    return '<div class="fuel'+(f.on?"":" off")+'"><div class="fn">'+esc(f.k)+
-      (f.k===myFuel?' <span class="thiscar">· ye car</span>':"")+
-      "<small>"+(f.on ? fmt(c.month)+" / month · "+fmt(c.year)+" / year · ₹"+c.perKm.toFixed(2)+"/km" : "Off — compare mein nahi")+"</small>"+
-      '<div class="yn"><button type="button" data-fuel-on="'+i+'" data-v="1" class="'+(f.on?"on":"")+'">On</button>'+
-      '<button type="button" data-fuel-on="'+i+'" data-v="0" class="'+(!f.on?"on":"")+'">Off</button></div></div>'+
-      '<div><label>Price '+esc(f.unit)+'</label><input type="number" inputmode="decimal" min="0" data-fuel-price="'+i+'" value="'+f.price+'"></div>'+
-      '<div><label>Mileage '+esc(f.milUnit)+'</label><input type="number" inputmode="decimal" min="0" data-fuel-mil="'+i+'" value="'+f.mil+'"></div></div>';
-  }).join("");
+  var e = myFuelEntry(), f = e.f, c = fuelCost(f);
+  $("fuels").innerHTML =
+    '<div class="fuel"><div class="fn">'+esc(f.k)+' <span class="thiscar">· ye car</span>'+
+    "<small>"+fmt(c.month)+" / month · "+fmt(c.year)+" / year · ₹"+c.perKm.toFixed(2)+"/km</small></div>"+
+    '<div><label>Price '+esc(f.unit)+'</label><input type="number" inputmode="decimal" min="0" data-fuel-price="'+e.i+'" value="'+f.price+'"></div>'+
+    '<div><label>Mileage '+esc(f.milUnit)+'</label><input type="number" inputmode="decimal" min="0" data-fuel-mil="'+e.i+'" value="'+f.mil+'"></div></div>';
 }
 
 /* ---------- quote text / PDF content ---------- */
@@ -550,12 +1063,10 @@ function emiTextLines(){
 }
 function runTextLines(){
   if(!runOn) return [];
-  var out = ["Running cost (" + num($("kmMonth").value) + " km/month):"];
-  FUELS.filter(function(f){return f.on;}).forEach(function(f){
-    var c = fuelCost(f);
-    out.push("  " + f.k + ": " + fmt(c.month) + "/month · " + fmt(c.year) + "/year");
-  });
-  return out;
+  var f = myFuelEntry().f, c = fuelCost(f);
+  return ["Running cost (" + num($("kmMonth").value) + " km/month):",
+    "  " + f.k + ": " + fmt(c.month) + "/month · " + fmt(c.year) +
+      "/year · ₹" + c.perKm.toFixed(2) + "/km"];
 }
 function singleText(it){
   var L = ["*Toyota Quotation — Munjani Toyota*", today(), "",
@@ -589,16 +1100,24 @@ function compareText(items){
   L.push("Prices subject to change. Price ruling at the time of delivery will be applicable.");
   return L.join("\n");
 }
+/* stamp a quote with the EMI/running-cost lines and sender details,
+   so its PDF/JPG shows exactly what was sent */
+function stampQuote(q){
+  q.extraLines = emiTextLines().concat(runTextLines());
+  q.you = youLines();
+  q.dateStr = today();
+  return q;
+}
 /* what gets sent: quote list if used, else single (+ compare table in PDF if second variant chosen) */
 function currentQuote(){
   if(quoteList.length){
-    return { items:quoteList, tx:compareText(quoteList), compare:true,
-      name:"Toyota-Quote-Compare.pdf" };
+    return stampQuote({ items:quoteList, tx:compareText(quoteList), compare:true,
+      name:"Toyota-Quote-Compare.pdf" });
   }
   var it = snapshot(curM,curV,cur());
   var cmp = cmpItems();
-  return { items:[it], tx:singleText(it), compare:false, cmpItems:cmp,
-    name:"Toyota-" + DATA[curM].name.replace(/[^A-Za-z0-9]+/g,"-") + "-Quote.pdf" };
+  return stampQuote({ items:[it], tx:singleText(it), compare:false, cmpItems:cmp,
+    name:"Toyota-" + DATA[curM].name.replace(/[^A-Za-z0-9]+/g,"-") + "-Quote.pdf" });
 }
 
 /* ---------- hand-rolled PDF ---------- */
@@ -655,10 +1174,10 @@ function pdfBuild(lines){
       if(y - rowH < 36) newPage();
       var top = y; y -= rowH;
       curPage.push((l.fill || "1 1 1") + " rg 42 " + y + " 511 " + rowH + " re f");
-      curPage.push("0.77 0.82 0.87 RG 0.7 w 42 " + y + " 511 " + rowH + " re S");
+      curPage.push("0.84 0.85 0.87 RG 0.7 w 42 " + y + " 511 " + rowH + " re S");
       var x = 42;
       widths.forEach(function(w,i){
-        if(i > 0) curPage.push("0.77 0.82 0.87 RG 0.7 w " + x + " " + y + " m " + x + " " + top + " l S");
+        if(i > 0) curPage.push("0.84 0.85 0.87 RG 0.7 w " + x + " " + y + " m " + x + " " + top + " l S");
         var cellLines = wrapped[i], lh = size + 4;
         var base = y + (rowH + cellLines.length*lh)/2 - size + 1;
         cellLines.forEach(function(t,li){
@@ -674,10 +1193,10 @@ function pdfBuild(lines){
     var size2 = l.size || 11, lead = size2 + 6 + (l.gap||0);
     if(y - lead - (l.need||0) < 36) newPage();
     y -= lead;
-    if(l.rule){ curPage.push("0.85 0.04 0.12 RG 1.4 w 42 " + (y+8) + " m 553 " + (y+8) + " l S"); }
+    if(l.rule){ curPage.push("0.92 0.04 0.12 RG 1.4 w 42 " + (y+8) + " m 553 " + (y+8) + " l S"); }
     if(l.t){
       var font = l.mono ? "F3" : (l.bold ? "F2" : "F1");
-      var col = l.red ? "0.85 0.04 0.12 rg" : "0.08 0.09 0.11 rg";
+      var col = l.red ? "0.92 0.04 0.12 rg" : "0.08 0.09 0.11 rg";
       curPage.push(col + " BT /" + font + " " + size2 + " Tf 42 " + y + " Td (" + pdfEsc(l.t) + ") Tj ET");
     }
   });
@@ -717,13 +1236,15 @@ function pad(s,n,right){
   return right ? sp + s : s + sp;
 }
 function rsFmt(n){ return "Rs " + Math.round(num(n)).toLocaleString("en-IN"); }
-/* Hyundai-style table: light-blue header rows, white price rows ("-" when
-   No / not applicable), light-blue total, grey offer/discount, dark-blue final.
+/* Toyota red-black table (matches the app layout): black header rows with
+   white text, light-grey price rows ("-" when No / not applicable),
+   light-red total, grey offer/discount, Toyota-red final with white bold.
    One item = 2 columns; compare = label + one column per variant. */
 function quoteTableLines(items){
   var size = items.length === 1 ? 13 : items.length === 2 ? 11 : 10;
-  var HEAD = "0.91 0.94 0.98", TOTAL = "0.84 0.90 0.96",
-      GREY = "0.93 0.94 0.95", FINAL = "0.04 0.24 0.40";
+  var HEAD = "0.09 0.10 0.11", PRICE = "0.95 0.95 0.96",
+      TOTAL = "0.99 0.91 0.91", GREY = "0.91 0.91 0.92",
+      FINAL = "0.92 0.04 0.12";
   function row(label, values, fill, white, sz){
     return { cells:[label].concat(values), fill:fill || null,
       white:!!white, size:sz || size };
@@ -738,18 +1259,18 @@ function quoteTableLines(items){
     return "INSURANCE (" + t + " LUXURY)";
   }
   var L = [
-    row("MODEL", items.map(function(it){ return it.model; }), HEAD),
-    row("VARIANT", items.map(function(it){ return it.variant; }), HEAD),
-    row("FUEL TYPE", items.map(function(it){ return it.fuel; }), HEAD),
-    row("COLOUR", items.map(function(it){ return it.colour || "-"; }), HEAD),
-    row("REGISTRATION", items.map(function(it){ return it.reg; }), HEAD),
-    row("EXSHOWROOM", items.map(function(it){ return priceOf(it,"ex"); })),
-    row(insLabel(items[0]), items.map(function(it){ return priceOf(it,"ins"); })),
-    row("RTO", items.map(function(it){ return priceOf(it,"reg"); })),
-    row("BASIC ACCESSORIES(OPT)", items.map(function(it){ return priceOf(it,"acc"); })),
-    row("CERAMIC COATING(OPT)", items.map(function(it){ return priceOf(it,"cer"); })),
-    row("EXTENDED WARRANTY(OPT)", items.map(function(it){ return priceOf(it,"warr"); })),
-    row("TCS 1%", items.map(function(it){ return priceOf(it,"tcs"); })),
+    row("MODEL", items.map(function(it){ return it.model; }), HEAD, true),
+    row("VARIANT", items.map(function(it){ return it.variant; }), HEAD, true),
+    row("FUEL TYPE", items.map(function(it){ return it.fuel; }), HEAD, true),
+    row("COLOUR", items.map(function(it){ return it.colour || "-"; }), HEAD, true),
+    row("REGISTRATION", items.map(function(it){ return it.reg; }), HEAD, true),
+    row("EXSHOWROOM", items.map(function(it){ return priceOf(it,"ex"); }), PRICE),
+    row(insLabel(items[0]), items.map(function(it){ return priceOf(it,"ins"); }), PRICE),
+    row("RTO", items.map(function(it){ return priceOf(it,"reg"); }), PRICE),
+    row("BASIC ACCESSORIES(OPT)", items.map(function(it){ return priceOf(it,"acc"); }), PRICE),
+    row("CERAMIC COATING(OPT)", items.map(function(it){ return priceOf(it,"cer"); }), PRICE),
+    row("EXTENDED WARRANTY(OPT)", items.map(function(it){ return priceOf(it,"warr"); }), PRICE),
+    row("TCS 1%", items.map(function(it){ return priceOf(it,"tcs"); }), PRICE),
     row("TOTAL ON-ROAD PRICE", items.map(function(it){ return rsFmt(it.total); }), TOTAL),
     row("CONSUMER OFFER", items.map(function(it){
       return num(it.offer) > 0 ? rsFmt(it.offer) : "-"; }), GREY),
@@ -762,8 +1283,7 @@ function quoteTableLines(items){
 }
 function quotePdfLines(q){
   var L = [
-    {t:"TOYOTA QUOTATION", size:20, bold:true, red:true},
-    {t:"Munjani Toyota  |  " + today(), size:11, gap:2},
+    {t:"Munjani Toyota  |  " + (q.dateStr || today()), size:11, bold:true, gap:2},
     {t:"", rule:true, gap:10}
   ];
   if(q.compare){
@@ -772,7 +1292,7 @@ function quotePdfLines(q){
     L = L.concat(quoteTableLines(q.items));
   } else {
     L = L.concat(quoteTableLines(q.items));
-    emiTextLines().concat(runTextLines()).forEach(function(s,i){
+    (q.extraLines || emiTextLines().concat(runTextLines())).forEach(function(s,i){
       L.push({t:s.replace(/^\s+/,"    "), size:10.5, bold:i===0, gap:i===0?12:0});
     });
     if(q.cmpItems){
@@ -781,7 +1301,7 @@ function quotePdfLines(q){
       L = L.concat(quoteTableLines(q.cmpItems));
     }
   }
-  var you = youLines();
+  var you = q.you || youLines();
   if(you.length){
     L.push({t:"", gap:10});
     you.forEach(function(s){ L.push({t:s, size:11, bold:true}); });
@@ -795,6 +1315,143 @@ function quotePdfLines(q){
 }
 function makePdfFile(q){
   return new File([pdfBuild(quotePdfLines(q))], q.name, {type:"application/pdf"});
+}
+
+/* ---------- JPG: same quotation table as the PDF, drawn on canvas ----------
+   Reuses quotePdfLines() so the JPG shows exactly the PDF's content and
+   table colours. Rendered at 3x (1785px wide) for a sharp WhatsApp image. */
+function jpgWrap(ctx, t, maxW){
+  var words = String(t).split(/\s+/).filter(Boolean), lines = [], cur = "";
+  words.forEach(function(word){
+    while(ctx.measureText(word).width > maxW && word.length > 1){
+      var cut = word.length - 1;
+      while(cut > 1 && ctx.measureText(word.slice(0,cut)).width > maxW) cut--;
+      if(cur){ lines.push(cur); cur = ""; }
+      lines.push(word.slice(0,cut)); word = word.slice(cut);
+    }
+    var test = cur ? cur + " " + word : word;
+    if(cur && ctx.measureText(test).width > maxW){ lines.push(cur); cur = word; }
+    else cur = test;
+  });
+  if(cur || !lines.length) lines.push(cur);
+  return lines;
+}
+function makeJpgFile(q){
+  var S = 3, W = 595, M = 42, CW = 511;
+  var lines = quotePdfLines(q);
+  var meas = document.createElement("canvas").getContext("2d");
+  function font(size, bold, mono){
+    return (bold ? "700 " : "400 ") + (size*S) + "px " +
+      (mono ? "Courier New, monospace" : "Arial, Helvetica, sans-serif");
+  }
+  /* layout pass (points, same geometry as the PDF) */
+  var items = [], y = 30;
+  lines.forEach(function(l){
+    if(l.cells){
+      var size = l.size || 12;
+      var widths = l.cells.length === 2 ? [255,256] :
+        l.cells.length === 3 ? [191,160,160] : [151,120,120,120];
+      meas.font = font(size, true);
+      var wrapped = l.cells.map(function(c,i){
+        return jpgWrap(meas, String(c).replace(/Rs /g,"\u20B9"), (widths[i]-14)*S);
+      });
+      var maxLines = Math.max.apply(null, wrapped.map(function(a){ return a.length; }));
+      var rowH = Math.max(size+18, maxLines*(size+5) + 14);
+      items.push({row:true, y:y, h:rowH, widths:widths, wrapped:wrapped,
+        size:size, fill:l.fill, white:l.white});
+      y += rowH;
+    } else {
+      var size2 = l.size || 11, lead = size2 + 6 + (l.gap||0);
+      var txt = l.t ? String(l.t) : "";
+      var indent = /^\s{2,}/.test(txt) ? 18 : 0;
+      meas.font = font(size2, l.bold, l.mono);
+      var wrapped2 = txt ? jpgWrap(meas, txt, (CW-indent)*S) : [""];
+      var h = lead + (wrapped2.length-1)*(size2+5);
+      items.push({row:false, y:y, h:h, lead:lead, lines:wrapped2, size:size2,
+        bold:l.bold, mono:l.mono, red:l.red, rule:l.rule, indent:indent});
+      y += h;
+    }
+  });
+  var H = Math.ceil(y + 30);
+  var canvas = document.createElement("canvas");
+  canvas.width = W*S; canvas.height = H*S;
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  var fills = {"0.09 0.10 0.11":"#17191d", "0.95 0.95 0.96":"#f2f2f5",
+    "0.99 0.91 0.91":"#fde8e8", "0.91 0.91 0.92":"#e8e8eb",
+    "0.92 0.04 0.12":"#eb0a1e"};
+  items.forEach(function(it){
+    if(it.row){
+      ctx.fillStyle = fills[it.fill] || "#ffffff";
+      ctx.fillRect(M*S, it.y*S, CW*S, it.h*S);
+      ctx.strokeStyle = "#d7d9de"; ctx.lineWidth = 0.7*S;
+      ctx.strokeRect(M*S, it.y*S, CW*S, it.h*S);
+      var x = M;
+      ctx.font = font(it.size, true);
+      ctx.textAlign = "center";
+      ctx.fillStyle = it.white ? "#ffffff" : "#0d0f14";
+      it.widths.forEach(function(w,i){
+        if(i > 0){
+          ctx.beginPath(); ctx.moveTo(x*S, it.y*S);
+          ctx.lineTo(x*S, (it.y+it.h)*S); ctx.stroke();
+        }
+        var cell = it.wrapped[i], lh = it.size + 4;
+        var base = it.y + it.h/2 - (cell.length-1)*lh/2 + it.size*0.36;
+        cell.forEach(function(t,li){
+          ctx.fillText(t, (x + w/2)*S, (base + li*lh)*S);
+        });
+        x += w;
+      });
+    } else {
+      if(it.rule){
+        ctx.strokeStyle = "#eb0a1e"; ctx.lineWidth = 1.4*S;
+        ctx.beginPath(); ctx.moveTo(M*S, (it.y + it.h - 8)*S);
+        ctx.lineTo((M+CW)*S, (it.y + it.h - 8)*S); ctx.stroke();
+      }
+      if(it.lines[0]){
+        ctx.font = font(it.size, it.bold, it.mono);
+        ctx.textAlign = "left";
+        ctx.fillStyle = it.red ? "#eb0a1e" : "#14171c";
+        it.lines.forEach(function(t,li){
+          ctx.fillText(t, (M + it.indent)*S,
+            (it.y + it.lead + li*(it.size+5))*S);
+        });
+      }
+    }
+  });
+  /* synchronous data-URL -> bytes, so navigator.share stays in the tap */
+  var b64 = canvas.toDataURL("image/jpeg", 0.92).split(",")[1];
+  var bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new File([bytes], q.name.replace(/\.pdf$/i,".jpg"), {type:"image/jpeg"});
+}
+function fmtWord(){ return fmtChoice === "jpg" ? "JPG" : "PDF"; }
+function makeQuoteFile(q){
+  return fmtChoice === "jpg" ? makeJpgFile(q) : makePdfFile(q);
+}
+function applyFormat(){
+  var F = fmtWord();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fmtseg] button"),
+    function(b){
+      var on = b.dataset.fmt === fmtChoice;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  $("stepWa").textContent = "WhatsApp " + F;
+  $("barWa").textContent = "WhatsApp " + F;
+  $("stepDl").textContent = "Download " + F;
+  $("barDl").textContent = "Download " + F;
+  $("dlPdf").textContent = "Download " + F;
+  $("waPdf").textContent = "Send " + F + " on WhatsApp";
+  $("shareCmp").textContent = "Share compare " + F;
+  $("shareQuote").textContent = "Share quote " + F;
+  $("openPdf").textContent = "Open " + F + " in new tab";
+  $("waNoteText").textContent = "WhatsApp website se " + F +
+    " direct number par attach nahi karne deta. Send " + F +
+    " dabane se share screen khulegi \u2014 WhatsApp chuno, phir customer ki chat chuno.";
+  $("listSub").textContent = F + " / WhatsApp mein yehi compare table jayega";
+  $("settingsLab").textContent = "Settings \u2014 your details for " + F;
+  youPreview();
 }
 
 /* ---------- Supabase: save quotation + presence (fire-and-forget) ---------- */
@@ -876,6 +1533,12 @@ function presenceBeat(){
 function setMsg(id, text, ok){
   var el = $(id); el.textContent = text || "";
   el.className = "msg " + (text ? (ok ? "ok" : "err") : "");
+  /* WhatsApp / status boxes now live in a closed section, so also show
+     the same message under the big Step 3 buttons */
+  if((id === "waMsg" || id === "st") && $("stepMsg")){
+    $("stepMsg").textContent = text || "";
+    $("stepMsg").className = el.className;
+  }
 }
 function waNumber(){
   var d = $("wn").value.replace(/\D/g,"");
@@ -883,9 +1546,11 @@ function waNumber(){
   if(d.length === 11 && d.charAt(0) === "0") d = d.slice(1);
   return d.length === 10 ? d : "";
 }
-async function sharePdfFile(file){
+async function shareQuoteFile(file){
   if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file]}); return "shared"; }   /* PDF only, no caption */
+    /* FILE ONLY — never add text/title/url here: the customer must get
+       the PDF/JPG with NO caption text at all */
+    try{ await navigator.share({files:[file]}); return "shared"; }
     catch(e){ if(e && e.name === "AbortError") return "cancelled"; }
   }
   return "unsupported";
@@ -897,41 +1562,43 @@ function downloadFile(file){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
 }
-async function sendWaPdf(){
-  var q = currentQuote(); logQuote(q);
-  var n = waNumber();
-  var res = await sharePdfFile(makePdfFile(q));
+async function sendWaFile(){
+  var q = currentQuote(); logQuote(q);   /* Admin saving fires for PDF and JPG */
+  var n = waNumber(), file = makeQuoteFile(q);
+  var res = await shareQuoteFile(file);
   if(res === "shared")
     setMsg("waMsg", n ? "Share screen se WhatsApp chuno, phir +91 " + n + " wali chat chuno." :
       "Share screen se WhatsApp chuno, phir customer ki chat chuno.", true);
   else if(res === "cancelled") setMsg("waMsg", "", true);
-  else { downloadFile(makePdfFile(q));
-    setMsg("waMsg", "Is browser mein share nahi hua, PDF download ho gaya — WhatsApp mein attach karke bhej do.", true); }
+  else { downloadFile(file);
+    setMsg("waMsg", "Is browser mein share nahi hua, " + fmtWord() + " download ho gaya — WhatsApp mein attach karke bhej do.", true); }
 }
-async function downloadPdf(){
+async function downloadQuote(){
   var q = currentQuote(); logQuote(q);
-  var file = makePdfFile(q);
-  var res = await sharePdfFile(file);
-  if(res === "unsupported"){ downloadFile(file); setMsg("st","PDF download ho gaya.",true); }
-  else if(res === "shared") setMsg("st","PDF share ho gaya.",true);
+  var file = makeQuoteFile(q);
+  var res = await shareQuoteFile(file);
+  if(res === "unsupported"){ downloadFile(file); setMsg("st", fmtWord() + " download ho gaya.",true); }
+  else if(res === "shared") setMsg("st", fmtWord() + " share ho gaya.",true);
 }
-function openPdf(){
+function openQuoteFile(){
   var q = currentQuote(); logQuote(q);
-  var url = URL.createObjectURL(makePdfFile(q));
-  if(!window.open(url,"_blank")) setMsg("st","Popup band hai — Download PDF use karo.",false);
+  var url = URL.createObjectURL(makeQuoteFile(q));
+  if(!window.open(url,"_blank")) setMsg("st","Popup band hai — Download " + fmtWord() + " use karo.",false);
 }
 async function shareQuote(){
   var q = currentQuote(); logQuote(q);
-  var res = await sharePdfFile(makePdfFile(q));
-  if(res === "unsupported"){ downloadFile(makePdfFile(q)); setMsg("st","Share nahi hua, PDF download ho gaya.",true); }
+  var file = makeQuoteFile(q);
+  var res = await shareQuoteFile(file);
+  if(res === "unsupported"){ downloadFile(file); setMsg("st","Share nahi hua, " + fmtWord() + " download ho gaya.",true); }
 }
 async function shareCompare(){
   var items = cmpItems(); if(!items) return;
-  var q = { items:items, tx:compareText(items), compare:true, name:"Toyota-Compare.pdf" };
+  var q = stampQuote({ items:items, tx:compareText(items), compare:true, name:"Toyota-Compare.pdf" });
   logQuote(q);
-  var res = await sharePdfFile(makePdfFile(q));
-  if(res === "unsupported"){ downloadFile(makePdfFile(q)); setMsg("st","Compare PDF download ho gaya.",true); }
-  else if(res === "shared") setMsg("st","Compare PDF share ho gaya.",true);
+  var file = makeQuoteFile(q);
+  var res = await shareQuoteFile(file);
+  if(res === "unsupported"){ downloadFile(file); setMsg("st","Compare " + fmtWord() + " download ho gaya.",true); }
+  else if(res === "shared") setMsg("st","Compare " + fmtWord() + " share ho gaya.",true);
 }
 function sendWaText(){
   var n = waNumber();
@@ -942,16 +1609,50 @@ function sendWaText(){
 }
 
 /* ---------- events ---------- */
+function scrollToPrice(){
+  if(window.innerWidth >= 900) return;
+  var reduce = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("step3").scrollIntoView({behavior:reduce ? "auto" : "smooth", block:"start"});
+}
 $("models").addEventListener("click", function(e){
   var b = e.target.closest("[data-m]"); if(!b) return;
-  curM = +b.dataset.m; curV = 0; $("vsearch").value = "";
+  curM = +b.dataset.m;
+  varFuel = "all"; varTrans = "all"; $("vsearch").value = "";
+  curV = cheapestVariant(curM);   /* top of the price low-high list */
   renderModels(); renderVariants(); renderRows();
+  if(window.innerWidth < 900) $("step2").scrollIntoView({behavior:"smooth", block:"start"});
 });
+$("msearch").addEventListener("input", renderModels);
 $("vlist").addEventListener("click", function(e){
+  if(e.target.closest("[data-clearvar]")){ clearVariantFilters(); return; }
   var b = e.target.closest("[data-v]"); if(!b) return;
-  curV = +b.dataset.v; renderVariants(); renderRows();
+  curV = +b.dataset.v; rememberRecent(); renderVariants(); renderRows();
+  scrollToPrice();
 });
 $("vsearch").addEventListener("input", renderVariants);
+$("fuelRow").addEventListener("click", function(e){
+  var b = e.target.closest("[data-fuel]"); if(!b) return;
+  varFuel = b.dataset.fuel; renderVariants();
+});
+$("transRow").addEventListener("click", function(e){
+  var b = e.target.closest("[data-trans]"); if(!b) return;
+  varTrans = b.dataset.trans; renderVariants();
+});
+$("sortSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-sort]"); if(!b) return;
+  varSort = b.dataset.sort === "name" ? "name" : "price"; renderVariants();
+});
+$("varClear").addEventListener("click", clearVariantFilters);
+$("recentChips").addEventListener("click", function(e){
+  var b = e.target.closest("[data-recent]"); if(!b) return;
+  var p = b.dataset.recent.split(":");
+  curM = +p[0]; curV = +p[1];
+  varFuel = "all"; varTrans = "all"; $("vsearch").value = "";
+  rememberRecent();
+  renderModels(); renderVariants(); renderRows();
+  scrollToPrice();
+});
 $("regSeg").addEventListener("click", function(e){
   var b = e.target.closest("[data-v]"); if(!b || b.dataset.v === regType) return;
   regType = b.dataset.v;
@@ -959,6 +1660,7 @@ $("regSeg").addEventListener("click", function(e){
     var p = k.split(":");
     edits[k].reg = regType === "ind" ? variant(+p[0],+p[1]).ri : variant(+p[0],+p[1]).rc;
   });
+  saveEdits();
   renderRows();
 });
 $("insSeg").addEventListener("click", function(e){
@@ -968,6 +1670,7 @@ $("insSeg").addEventListener("click", function(e){
     var p = k.split(":");
     edits[k].ins = insType === "33" ? variant(+p[0],+p[1]).i33 : variant(+p[0],+p[1]).i13;
   });
+  saveEdits();
   renderRows();
 });
 $("rows").addEventListener("input", function(e){
@@ -978,23 +1681,27 @@ $("rows").addEventListener("input", function(e){
     /* TCS auto 1% above 10 lakh; row shows/hides with ex-showroom */
     st.tcs = st.ex > 1000000 ? Math.round(st.ex * 0.01) : 0;
     var tcsInp = $("rows").querySelector('[data-row="tcs"]');
-    if(st.ex > 1000000 && !tcsInp){ renderRows(); return; }
-    if(st.ex <= 1000000 && tcsInp){ renderRows(); return; }
+    if(st.ex > 1000000 && !tcsInp){ saveEdits(); renderRows(); return; }
+    if(st.ex <= 1000000 && tcsInp){ saveEdits(); renderRows(); return; }
     if(tcsInp) tcsInp.value = st.tcs;
   }
+  saveEdits();
   calc();
 });
 $("rows").addEventListener("click", function(e){
   var b = e.target.closest("[data-yn]"); if(!b) return;
   cur()[b.dataset.yn] = b.dataset.v === "1";
+  saveEdits();
   renderRows();
 });
-$("offer").addEventListener("input", function(){ cur().offer = num(this.value); calc(); });
-$("discount").addEventListener("input", function(){ cur().discount = num(this.value); calc(); });
-$("colour").addEventListener("input", function(){ cur().colour = this.value; });
+$("offer").addEventListener("input", function(){ cur().offer = num(this.value); saveEdits(); calc(); });
+$("discount").addEventListener("input", function(){ cur().discount = num(this.value); saveEdits(); calc(); });
+$("colour").addEventListener("input", function(){ cur().colour = this.value; saveEdits(); });
 $("resetPrices").addEventListener("click", function(){
-  delete edits[key(curM,curV)]; renderRows();
-  setMsg("priceMsg","Prices price list wale ho gaye.",true);
+  delete edits[key(curM,curV)]; saveEdits(); renderRows();
+  setMsg("priceMsg", adminPriceCount() ?
+    "Prices reset ho gaye — Admin wali latest price lagi hai." :
+    "Prices price list wale ho gaye.",true);
 });
 $("addList").addEventListener("click", function(){
   if(quoteList.length >= 3){ setMsg("priceMsg","Quote list full hai — max 3 variant. Pehle ek remove karo.",false); return; }
@@ -1033,16 +1740,13 @@ $("runSeg").addEventListener("click", function(e){
   var b = e.target.closest("[data-v]"); if(!b) return;
   runOn = b.dataset.v === "yes"; renderFuels();
 });
-$("kmMonth").addEventListener("input", renderFuels);
-$("fuels").addEventListener("click", function(e){
-  var b = e.target.closest("[data-fuel-on]"); if(!b) return;
-  FUELS[+b.dataset.fuelOn].on = b.dataset.v === "1"; renderFuels();
-});
+$("kmMonth").addEventListener("input", function(){ saveRunning(); renderFuels(); });
 $("fuels").addEventListener("input", function(e){
   var p = e.target.closest("[data-fuel-price]"), m = e.target.closest("[data-fuel-mil]");
   if(p) FUELS[+p.dataset.fuelPrice].price = num(p.value);
   if(m) FUELS[+m.dataset.fuelMil].mil = num(m.value);
   if(p || m){
+    saveRunning();
     var keep = document.activeElement;
     var sel = keep && keep.selectionStart;
     renderFuels();
@@ -1054,27 +1758,42 @@ $("fuels").addEventListener("input", function(e){
 function youPreview(){
   var lines = youLines(), el = $("youPrev");
   el.style.display = lines.length ? "" : "none";
-  el.textContent = lines.length ? "PDF mein aayega: " + lines.join(" · ") : "";
+  el.textContent = lines.length ? fmtWord() + " mein aayega: " + lines.join(" · ") : "";
 }
-$("youName").addEventListener("input", youPreview);
-$("youPhone").addEventListener("input", youPreview);
+$("youName").addEventListener("input", function(){ saveYou(); youPreview(); });
+$("youPhone").addEventListener("input", function(){ saveYou(); youPreview(); });
 $("youClear").addEventListener("click", function(){
-  $("youName").value = ""; $("youPhone").value = ""; youPreview();
+  $("youName").value = ""; $("youPhone").value = ""; lsDel(LS_YOU); youPreview();
 });
 $("wn").addEventListener("input", function(){
   var n = waNumber();
   $("waTo").textContent = n ? "Send to: +91 " + n : "";
 });
-$("waPdf").addEventListener("click", sendWaPdf);
-$("barWa").addEventListener("click", sendWaPdf);
+Array.prototype.forEach.call(document.querySelectorAll("[data-fmtseg]"),
+  function(seg){
+    seg.addEventListener("click", function(e){
+      var b = e.target.closest("[data-fmt]"); if(!b) return;
+      fmtChoice = b.dataset.fmt === "jpg" ? "jpg" : "pdf";
+      lsSet(LS_FORMAT, fmtChoice);
+      applyFormat();
+    });
+  });
+$("waPdf").addEventListener("click", sendWaFile);
+$("stepWa").addEventListener("click", sendWaFile);
+$("stepDl").addEventListener("click", downloadQuote);
+$("barWa").addEventListener("click", sendWaFile);
 $("waText").addEventListener("click", sendWaText);
-$("dlPdf").addEventListener("click", downloadPdf);
-$("barDl").addEventListener("click", downloadPdf);
-$("openPdf").addEventListener("click", openPdf);
+$("dlPdf").addEventListener("click", downloadQuote);
+$("barDl").addEventListener("click", downloadQuote);
+$("openPdf").addEventListener("click", openQuoteFile);
 $("shareQuote").addEventListener("click", shareQuote);
 
 /* ---------- init ---------- */
-renderModels(); renderVariants(); renderCmpOptions(); renderRows(); renderList();
+loadEdits(); loadYou(); loadRunning(); loadRecent();
+loadCachedAdminPrices();
+if(lsGet(LS_FORMAT) === "jpg") fmtChoice = "jpg";
+renderModels(); renderVariants(); renderCmpOptions(); renderRows(); renderList(); applyFormat();
+fetchAdminPrices();
 ensureIpLocation(); presenceBeat();
 setInterval(presenceBeat, 30000);
 document.addEventListener("visibilitychange", function(){
