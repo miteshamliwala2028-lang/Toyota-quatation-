@@ -575,7 +575,7 @@ details.fold .foldbody>*:first-child{margin-top:12px}
           <input id="youPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="9725874862"></div>
       </div>
       <div class="note" id="youPrev" style="display:none"></div>
-      <div class="note">Dealer naam (Munjani Toyota) quote mein hamesha aayega. Naam/number sirf tab aayega jab yahan likha ho.</div>
+      <div class="note">Dealer naam (Munjani Toyota) quote mein hamesha aayega. Naam/number sirf tab aayega jab yahan likha ho. Naam ek baar likha to is phone mein yaad rahega — baad mein naam na likho to bhi Admin mein dikhega ki quotation kisne share ki.</div>
       <button class="btn ghost" id="youClear" type="button">Clear</button>
       </div>
     </details>
@@ -637,6 +637,7 @@ var LS_YOU = "toyotaQuickQuote.you.v1";
 var LS_RUN = "toyotaQuickQuote.running.v1";
 var LS_FORMAT = "toyotaQuickQuote.format.v1";
 var LS_RECENT = "toyotaQuickQuote.recentVariants.v1";
+var LS_MAKER = "toyotaQuickQuote.makerName.v1";
 function lsGet(k){
   try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }
   catch(e){ return null; }
@@ -652,6 +653,33 @@ function saveEdits(){
 }
 function saveYou(){
   lsSet(LS_YOU, { name:$("youName").value, phone:$("youPhone").value });
+  /* A typed name also becomes this phone's permanent maker name for Admin.
+     Clearing the box (empty name) does NOT clear the remembered maker name. */
+  if($("youName").value.trim()) rememberMaker($("youName").value);
+}
+/* Maker name (same as Hyundai): taken automatically from the name typed in
+   "Your details for PDF" — no extra name box, no popup. Once typed it is
+   remembered permanently on this phone (LS_MAKER, separate from the Your
+   details box), so every future shared quotation and presence beat carries
+   it even if the box is later cleared or not typed that time; typing a new
+   name updates it. The placeholder example name never counts. */
+function rememberMaker(name){
+  var n = String(name || "").trim().slice(0,80);
+  if(n){ try{
+    if(localStorage.getItem(LS_MAKER) !== n) localStorage.setItem(LS_MAKER, n);
+  }catch(e){} }
+  return n;
+}
+function makerName(){
+  try{
+    var el = $("youName");
+    var typed = el ? (el.value || "").trim().slice(0,80) : "";
+    if(typed) return rememberMaker(typed);   /* newest typed name wins */
+    var saved = (localStorage.getItem(LS_MAKER) || "").trim().slice(0,80);
+    if(saved) return saved;                  /* remembered, box cleared or not */
+    var sv = lsGet(LS_YOU);                  /* name typed before this existed */
+    return sv && sv.name ? rememberMaker(sv.name) : "";
+  }catch(e){ return ""; }
 }
 function saveRunning(){
   lsSet(LS_RUN, { km:$("kmMonth").value,
@@ -1701,7 +1729,15 @@ function applyFormat(){
   youPreview();
 }
 
-/* ---------- Supabase: save quotation + presence (fire-and-forget) ---------- */
+/* ---------- Supabase: save quotation + presence (fire-and-forget) ----------
+   SHARE-ONLY SAVING: a quotation row is saved for Admin ONLY when it is
+   actually shared, downloaded or sent (WhatsApp file/text, Share quote,
+   Share compare, Download). Filling/editing prices, selecting a model or
+   variant, adding to the quote list, compare/EMI/running-cost changes and
+   merely opening the PDF/JPG preview NEVER save a row, and a cancelled
+   share sheet saves nothing either — logQuote is called only after the
+   share/download/send has succeeded. Presence (live devices) is separate
+   and is not a quotation. */
 var lastLogKey = "", lastLogTs = 0;
 function sbPost(path, body, prefer){
   return fetch(SB_URL + path, { method:"POST", keepalive:true,
@@ -1718,6 +1754,7 @@ function logQuote(q){
     var items = q.items;
     function sum(f){ return items.reduce(function(a,it){ return a + (f(it)||0); },0); }
     function join(f){ return items.map(f).filter(Boolean).join(" + "); }
+    var maker = makerName();
     var row = { model:join(function(it){return it.model;}),
       variant:join(function(it){return it.variant;}),
       fuel:join(function(it){return it.fuel;}),
@@ -1729,19 +1766,36 @@ function logQuote(q){
       final_price:sum(function(it){return it.final;}),
       quote_text:q.tx, device_id:deviceIdMem, dealer:DEALER_KEY,
       location:ipLocation || null, latitude:null, longitude:null };
+    if(maker) row.maker_name = maker;
     /* customer WhatsApp number is never saved */
-    sbPost("/rest/v1/quotations", row).then(function(r){
-      if(r.ok) return;
-      var r2 = Object.assign({},row);
-      delete r2.location; delete r2.latitude; delete r2.longitude;
-      return sbPost("/rest/v1/quotations", r2).then(function(r3){
-        if(r3.ok) return;
-        var r4 = Object.assign({},r2); delete r4.dealer;
-        return sbPost("/rest/v1/quotations", r4).then(function(r5){
-          if(!r5.ok && lastLogKey===q.tx) lastLogKey = "";
-        });
+    /* maker_name/location/dealer columns may not exist yet: save again
+       dropping them in turn so the quotation is never lost. Dropping
+       maker_name appends "Made by: name" to the saved quote_text instead,
+       so Admin still sees who made it; maker_name is dropped first, so the
+       location still saves when only that column is missing. */
+    function variant(dropMaker, dropLoc, dropDealer){
+      var r = Object.assign({}, row);
+      if(dropMaker){ delete r.maker_name;
+        if(maker) r.quote_text = q.tx + (q.tx ? "\n" : "") + "Made by: " + maker; }
+      if(dropLoc){ delete r.location; delete r.latitude; delete r.longitude; }
+      if(dropDealer) delete r.dealer;
+      return r;
+    }
+    var attempts = [variant(false,false,false), variant(true,false,false),
+      variant(false,true,false), variant(true,true,false), variant(true,true,true)];
+    var seen = {}, uniq = attempts.filter(function(r){
+      var k = JSON.stringify(r);
+      if(seen[k]) return false;
+      seen[k] = 1; return true;
+    });
+    function trySave(i){
+      return sbPost("/rest/v1/quotations", uniq[i]).then(function(r){
+        if(r.ok) return;
+        if(i + 1 < uniq.length) return trySave(i + 1);
+        if(lastLogKey === q.tx) lastLogKey = "";  /* all failed: allow retry */
       });
-    }).catch(function(){ if(lastLogKey===q.tx) lastLogKey = ""; });
+    }
+    trySave(0).catch(function(){ if(lastLogKey === q.tx) lastLogKey = ""; });
   }catch(e){}
 }
 var ipTriedAt = 0;
@@ -1767,15 +1821,36 @@ function presenceBeat(){
     if(typeof fetch !== "function") return;
     if(document.visibilityState && document.visibilityState !== "visible") return;
     ensureIpLocation();
-    var body = { device_id:deviceIdMem, last_seen:new Date().toISOString(), dealer:DEALER_KEY };
+    /* maker_name: this phone's remembered maker name, so Admin's live list
+       shows who is using the app even if the name box was cleared. */
+    var body = { device_id:deviceIdMem, last_seen:new Date().toISOString(),
+      dealer:DEALER_KEY, maker_name:makerName() || null };
     if(ipLocation) body.location = ipLocation;
     var beat = function(b){
       return sbPost("/rest/v1/app_presence?on_conflict=device_id", b,
         "resolution=merge-duplicates,return=minimal");
     };
-    beat(body).then(function(r){
-      if(!r.ok){ var b2 = Object.assign({},body); delete b2.dealer; return beat(b2); }
-    }).catch(function(){});
+    var drop = function(b, keys){
+      var c = Object.assign({}, b);
+      keys.forEach(function(k){ delete c[k]; });
+      return c;
+    };
+    /* Optional columns may not exist yet: retry dropping them in turn. */
+    var variants = [body, drop(body,["maker_name"]), drop(body,["location"]),
+      drop(body,["maker_name","location"]),
+      drop(body,["maker_name","location","dealer"])];
+    var seen = {}, uniq = variants.filter(function(b){
+      var k = JSON.stringify(b);
+      if(seen[k]) return false;
+      seen[k] = 1; return true;
+    });
+    var tryBeat = function(i){
+      return beat(uniq[i]).then(function(r){
+        if(r.ok || i + 1 >= uniq.length) return;
+        return tryBeat(i + 1);
+      });
+    };
+    tryBeat(0).catch(function(){});
   }catch(e){}
 }
 
@@ -1812,54 +1887,58 @@ function downloadFile(file){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
 }
+/* Admin saving (logQuote) runs ONLY after the quotation is actually
+   shared, downloaded or sent — never on fill/edit/select/add-to-list,
+   never on a cancelled share sheet, never on preview. */
 async function sendWaFile(){
-  var q = currentQuote(); logQuote(q);   /* Admin saving fires for PDF and JPG */
+  var q = currentQuote();
   var n = waNumber(), file = makeQuoteFile(q);
   var res = await shareQuoteFile(file);
-  if(res === "shared")
+  if(res === "shared"){ logQuote(q);   /* Admin saving fires for PDF and JPG */
     setMsg("waMsg", n ? "Share screen se WhatsApp chuno, phir +91 " + n + " wali chat chuno." :
-      "Share screen se WhatsApp chuno, phir customer ki chat chuno.", true);
-  else if(res === "cancelled") setMsg("waMsg", "", true);
-  else { downloadFile(file);
+      "Share screen se WhatsApp chuno, phir customer ki chat chuno.", true); }
+  else if(res === "cancelled") setMsg("waMsg", "", true);   /* cancelled: not saved */
+  else { downloadFile(file); logQuote(q);
     setMsg("waMsg", "Is browser mein share nahi hua, " + fmtWord() + " download ho gaya — WhatsApp mein attach karke bhej do.", true); }
 }
 async function downloadQuote(){
-  var q = currentQuote(); logQuote(q);
+  var q = currentQuote();
   var file = makeQuoteFile(q);
   var res = await shareQuoteFile(file);
-  if(res === "unsupported"){ downloadFile(file); setMsg("st", fmtWord() + " download ho gaya.",true); }
-  else if(res === "shared") setMsg("st", fmtWord() + " share ho gaya.",true);
-  else setMsg("st", "", true);
+  if(res === "unsupported"){ downloadFile(file); logQuote(q); setMsg("st", fmtWord() + " download ho gaya.",true); }
+  else if(res === "shared"){ logQuote(q); setMsg("st", fmtWord() + " share ho gaya.",true); }
+  else setMsg("st", "", true);   /* cancelled: not saved */
 }
 function openQuoteFile(){
-  var q = currentQuote(); logQuote(q);
+  /* Preview only — opening the file is not share/download/send, so no
+     quotation row is saved for Admin here. */
+  var q = currentQuote();
   var url = URL.createObjectURL(makeQuoteFile(q));
   if(!window.open(url,"_blank")) setMsg("st","Popup band hai — Download " + fmtWord() + " use karo.",false);
 }
 async function shareQuote(){
-  var q = currentQuote(); logQuote(q);
+  var q = currentQuote();
   var file = makeQuoteFile(q);
   var res = await shareQuoteFile(file);
-  if(res === "unsupported"){ downloadFile(file); setMsg("st","Share nahi hua, " + fmtWord() + " download ho gaya.",true); }
-  else if(res === "shared") setMsg("st", fmtWord() + " share ho gaya.",true);
-  else setMsg("st", "", true);
+  if(res === "unsupported"){ downloadFile(file); logQuote(q); setMsg("st","Share nahi hua, " + fmtWord() + " download ho gaya.",true); }
+  else if(res === "shared"){ logQuote(q); setMsg("st", fmtWord() + " share ho gaya.",true); }
+  else setMsg("st", "", true);   /* cancelled: not saved */
 }
 async function shareCompare(){
   var items = cmpItems(); if(!items) return;
   var q = stampQuote({ items:items, tx:compareText(items), compare:true, name:"Toyota-Compare.pdf" });
-  logQuote(q);
   var file = makeQuoteFile(q);
   var res = await shareQuoteFile(file);
-  if(res === "unsupported"){ downloadFile(file); setMsg("st","Compare " + fmtWord() + " download ho gaya.",true); }
-  else if(res === "shared") setMsg("st","Compare " + fmtWord() + " share ho gaya.",true);
-  else setMsg("st", "", true);
+  if(res === "unsupported"){ downloadFile(file); logQuote(q); setMsg("st","Compare " + fmtWord() + " download ho gaya.",true); }
+  else if(res === "shared"){ logQuote(q); setMsg("st","Compare " + fmtWord() + " share ho gaya.",true); }
+  else setMsg("st", "", true);   /* cancelled: not saved */
 }
 function sendWaText(){
   var n = waNumber();
   if(!n){ setMsg("waMsg","Sahi 10-digit customer number daalo.",false); $("wn").focus(); return; }
-  var q = currentQuote(); logQuote(q);
+  var q = currentQuote();
   var w = window.open("https://wa.me/91" + n + "?text=" + encodeURIComponent(q.tx), "_blank");
-  if(w) setMsg("waMsg","WhatsApp chat khul gayi — wahan Send dabao.",true);
+  if(w){ logQuote(q); setMsg("waMsg","WhatsApp chat khul gayi — wahan Send dabao.",true); }
   else setMsg("waMsg","Popup band hai — browser mein popup allow karke phir dabao.",false);
 }
 
@@ -2021,6 +2100,8 @@ function youPreview(){
 $("youName").addEventListener("input", function(){ saveYou(); youPreview(); });
 $("youPhone").addEventListener("input", function(){ saveYou(); youPreview(); });
 $("youClear").addEventListener("click", function(){
+  /* Clear removes the name/number from the quote only; the remembered
+     maker name (LS_MAKER) stays, like Hyundai. */
   $("youName").value = ""; $("youPhone").value = ""; lsDel(LS_YOU); youPreview();
 });
 $("wn").addEventListener("input", function(){
